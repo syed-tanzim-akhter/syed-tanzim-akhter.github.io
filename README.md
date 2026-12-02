@@ -33,7 +33,7 @@ updates within a minute or two.
 
 - The course name is filled in automatically from `COURSES`.
 - `area` is one of `finance`, `business`, `mis`, `other`. It decides which filter the report appears under.
-- Set `featured` to any number to show it under *Report works*; use `0` or leave it out otherwise. Reports are sorted automatically by course number, from the 400s down to the 100s.
+- Set `featured` to any number to show it under *Report works*; use `0` or leave it out otherwise. Reports sort themselves: Finance first, then MIS, then other departments from the one with the most courses to the fewest, each from the 400s down to the 100s.
 - To publish the PDF, upload it to a `papers/` folder and set `pdf: "papers/file-name.pdf"`.
 
 **Experience, education and skills.** Edit `JOBS` (each job has a list of `points`), `COMPETITIONS`, `VOLUNTEERING`, `EDUCATION`, `HONOURS`, `CERTS` and `SKILLS`.

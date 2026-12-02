@@ -545,7 +545,7 @@ const AREAS = {
 };
 
 /* One entry per course report. The course name comes from COURSES above.
-   featured: give any number (1, 2, 3...) to show it under Report works. Reports are sorted by course number, 400s first
+   featured: give any number (1, 2, 3...) to show it under Report works. Reports sort themselves: Finance, then MIS, then other departments by how many courses you took there, 400-level first
    pdf: path to the file in this repo, e.g. "papers/eastern-bank.pdf" */
 const REPORTS = [
   {
@@ -677,9 +677,20 @@ const $ = id => document.getElementById(id);
 const tel = p => "tel:" + String(p).replace(/[^+\d]/g, "");
 const bare = u => String(u).replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 const COURSE_NAME = Object.fromEntries(COURSES.map(([c, n]) => [c, n]));
-/* reports are listed by course number, highest first (400s down to 100s) */
+/* Report order: Finance first, then MIS, then the other departments from the one
+   you took the most courses in to the fewest. Within each, 400-level down to 100-level. */
 const courseNum = c => parseInt(String(c).replace(/\D/g, ""), 10) || 0;
-const byCourseDesc = (a, b) => courseNum(b.course) - courseNum(a.course) || String(a.course).localeCompare(String(b.course));
+const prefixOf = c => String(c).replace(/[^A-Za-z]/g, "").toUpperCase();
+const DEPT_COURSES = COURSES.reduce((m, [c]) => (m[prefixOf(c)] = (m[prefixOf(c)] || 0) + 1, m), {});
+const deptTier = p => p === "FIN" ? 0 : (p === "MIS" || p === "CIS") ? 1 : 2;
+const deptTop = p => Math.max(...REPORTS.filter(r => prefixOf(r.course) === p).map(r => courseNum(r.course)));
+const byCourseDesc = (a, b) => {
+  const pa = prefixOf(a.course), pb = prefixOf(b.course);
+  return deptTier(pa) - deptTier(pb)
+    || (pa !== pb && deptTier(pa) === 2 ? ((DEPT_COURSES[pb] || 0) - (DEPT_COURSES[pa] || 0) || deptTop(pb) - deptTop(pa) || pa.localeCompare(pb)) : 0)
+    || (pa !== pb ? pa.localeCompare(pb) : 0)
+    || courseNum(b.course) - courseNum(a.course);
+};
 
 /* contact */
 {
