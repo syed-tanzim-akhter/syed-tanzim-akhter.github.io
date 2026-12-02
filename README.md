@@ -10,7 +10,7 @@ A plain HTML/CSS/JavaScript site with no build step, hosted free on GitHub Pages
 |---|---|
 | `index.html` | The whole site. All the content sits in one block near the top of the `<script>` section. |
 | `fonts/` | Archivo and Source Serif 4, self-hosted so the site loads fast and works without Google Fonts. |
-| `assets/` | Images (website screenshots). |
+| `assets/` | *(optional)* Images, such as screenshots of websites you've built. |
 | `papers/` | *(optional)* PDFs of papers you choose to publish. |
 | `cv.pdf` | *(optional)* Your CV. |
 
