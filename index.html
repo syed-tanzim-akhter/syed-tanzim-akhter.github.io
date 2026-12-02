@@ -86,13 +86,13 @@ ul{margin:0}
 
 /* figures band */
 .figures{background:var(--ink);color:var(--paper)}
-.figures ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.figures li{padding:1.6rem 1.25rem;border-left:1px solid rgba(236,239,232,.14);font-family:var(--sans)}
+.figures ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.figures li{padding:1.7rem 1.5rem;border-left:1px solid rgba(236,239,232,.14);font-family:var(--sans)}
 .figures li:first-child{border-left:0;padding-left:0}
 .figures b{display:flex;align-items:baseline;gap:.4rem;font-weight:700;font-stretch:115%;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1;font-variant-numeric:tabular-nums}
 .figures b small{font-size:.9rem;font-weight:500;font-stretch:100%;color:var(--mint)}
 .figures b::after{content:"";width:0;height:0;border-left:.32rem solid transparent;border-right:.32rem solid transparent;border-bottom:.5rem solid #57C08E;align-self:center}
-.figures span{display:block;margin-top:.45rem;font-size:.88rem;line-height:1.35;color:rgba(236,239,232,.78)}
+.figures span{display:block;margin-top:.5rem;font-size:.92rem;line-height:1.4;color:rgba(236,239,232,.8);max-width:16rem}
 
 /* sections */
 .band{display:grid;grid-template-columns:var(--meta-col) minmax(0,1fr);gap:var(--gap);padding:clamp(3.25rem,7vw,5.5rem) 0;border-top:1px solid var(--rule)}
@@ -216,9 +216,9 @@ ul{margin:0}
 
 /* tablets */
 @media (max-width:960px){
-  .figures ul{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .figures li:nth-child(4){border-left:0;padding-left:0}
+  .figures ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .figures li{padding:1.2rem 1rem}
+  .figures li:nth-child(odd){border-left:0;padding-left:0}
 }
 @media (max-width:860px){
   .band{grid-template-columns:1fr;gap:1.5rem}
@@ -236,8 +236,9 @@ ul{margin:0}
 }
 @media (max-width:620px){
   .top{flex-direction:column;align-items:flex-start;gap:.6rem}
-  .figures ul{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .figures li{border-left:0;padding-left:0}
+  .figures ul{grid-template-columns:1fr}
+  .figures li{border-left:0;padding-left:0;padding-top:1rem;padding-bottom:1rem}
+  .figures li + li{border-top:1px solid rgba(236,239,232,.14)}
   .job,.reach div{grid-template-columns:1fr;gap:.3rem}
   .ladder,.ladder-info{gap:.6rem}
   .ladder .bar{padding:.55rem .6rem;font-size:1rem}
@@ -376,13 +377,13 @@ const PROFILE = {
   cv: ""                     // e.g. "cv.pdf" once you upload your CV to the repo
 };
 
-/* Key figures under the photo. The reports figure counts itself. */
+/* Key figures in the dark strip under the hero.
+   "{office-months}" counts the months since you started at IUB Public Health (Apr 2025). */
 const FIGURES = [
   ["3.77", "/ 4.00", "CGPA at IUB"],
-  ["4", "", "Dean's and Vice Chancellor's honour lists"],
-  ["587", "", "student files entered at IUB Public Health"],
-  ["216", "", "teams faced at Advent HR 4.0"],
-  ["{reports}", "", "course reports written"]
+  ["4×", "", "Dean's and Vice Chancellor's honour lists"],
+  ["2", "", "executive roles: DBM and Finance at IHRS, Event Management at Hult Prize at IUB"],
+  ["{office-months}", "months", "working in a university office alongside full-time study"]
 ];
 
 const JOBS = [
@@ -653,8 +654,12 @@ const COURSE_NAME = Object.fromEntries(COURSES.map(([c, n]) => [c, n]));
 }
 
 /* figures */
-$("figures").innerHTML = FIGURES.map(([n, small, label]) =>
-  `<li><b>${esc(n === "{reports}" ? REPORTS.length : n)}${small ? `<small>${esc(small)}</small>` : ""}</b><span>${esc(label)}</span></li>`).join("");
+{
+  const now = new Date(), officeMonths = (now.getFullYear() - 2025) * 12 + now.getMonth() - 3;
+  const fill = n => n === "{office-months}" ? officeMonths : n === "{reports}" ? REPORTS.length : n;
+  $("figures").innerHTML = FIGURES.map(([n, small, label]) =>
+    `<li><b>${esc(fill(n))}${small ? `<small>${esc(small)}</small>` : ""}</b><span>${esc(label)}</span></li>`).join("");
+}
 
 /* experience */
 $("jobs").innerHTML = JOBS.map(j => `
