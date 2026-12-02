@@ -10,7 +10,7 @@ A plain HTML/CSS/JavaScript site with no build step, hosted free on GitHub Pages
 |---|---|
 | `index.html` | The whole site. All the content sits in one block near the top of the `<script>` section. |
 | `fonts/` | Archivo and Source Serif 4, self-hosted so the site loads fast and works without Google Fonts. |
-| `assets/` | *(optional)* Images, such as screenshots of websites you've built. |
+| `assets/` | Images: your photo (`photo.jpg`), and screenshots of any websites you add. |
 | `papers/` | *(optional)* PDFs of papers you choose to publish. |
 | `cv.pdf` | *(optional)* Your CV. |
 
@@ -28,18 +28,17 @@ updates within a minute or two.
   course: "FIN301", semester: "Spring 2025", type: "Report", area: "finance",
   group: "Group of 4",
   summary: "One or two sentences on what the paper covers.",
-  mine: "The part you did.",
   featured: 0, pdf: ""
 },
 ```
 
 - `area` is one of `finance`, `strategy`, `mis`, `other`. It decides which filter the paper appears under.
-- `featured: 1`, `2` and so on shows it under *Selected work*, in that order. Use `0` or leave it out otherwise.
+- `featured: 1`, `2` and so on shows it under *Report works*, in that order. Use `0` or leave it out otherwise.
 - To publish the PDF, upload it to a `papers/` folder and set `pdf: "papers/file-name.pdf"`.
 
 **Add a course.** Add a line to `COURSES`: `["FIN301", "Corporate Finance"],`. Courses are grouped by subject automatically from the code.
 
-**Contact details and CV.** Fill in `email` and `linkedin` in `PROFILE`. Upload your CV as `cv.pdf` and set `cv: "cv.pdf"`. Anything left empty (`""`) is hidden on the page.
+**Contact details and CV.** Edit `email`, `phone` and `linkedin` in `PROFILE`. Upload your CV as `cv.pdf` and set `cv: "cv.pdf"`. Anything left empty (`""`) is hidden on the page.
 
 ## Publishing on GitHub Pages
 
