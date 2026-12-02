@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syed Tanzim Akhter | Finance student, IUB</title>
+<meta name="description" content="Portfolio of Syed Tanzim Akhter, BBA student at Independent University, Bangladesh, majoring in finance with a minor in MIS.">
+<meta property="og:title" content="Syed Tanzim Akhter | Finance student, IUB">
+<meta property="og:description" content="Research, reports and projects from a BBA finance student at Independent University, Bangladesh.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ECEFE8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23133A31'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23ECEFE8' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%23ECEFE8' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo";src:url("fonts/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url("fonts/source-serif-4.woff2") format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url("fonts/source-serif-4-italic.woff2") format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
+
+:root{
+  --paper:#ECEFE8;      /* security-paper green-grey */
+  --wash:#DFE6DC;       /* open rows, image mats */
+  --ink:#133A31;        /* banknote green */
+  --muted:#4C6359;      /* secondary text */
+  --engrave:#7FA899;    /* guilloche linework */
+  --plum:#6E2F5F;       /* links, focus, active filter */
+  --rule:#C3CFC5;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --meta-col:11rem;
+  --gap:clamp(1.25rem,3vw,2.5rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.125rem;line-height:1.62;font-optical-sizing:auto;text-rendering:optimizeLegibility}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--plum);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--plum);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;font-family:var(--sans);z-index:10}
+.skip:focus{left:1rem;top:1rem}
+.wrap{max-width:74rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.4rem 0;font-family:var(--sans)}
+.mark{font-weight:700;font-stretch:125%;letter-spacing:.04em;color:var(--ink);text-decoration:none;font-size:1.05rem}
+.top nav{display:flex;gap:clamp(.9rem,2.5vw,2rem);flex-wrap:wrap}
+.top nav a{color:var(--ink);text-decoration:none;font-size:.95rem;font-weight:500}
+.top nav a:hover{color:var(--plum)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;overflow-x:clip;overflow-y:visible;min-height:min(78vh,44rem);display:grid;align-items:center;padding:clamp(2rem,6vh,4rem) 0 clamp(3rem,8vh,5rem);isolation:isolate}
+.rosette{position:absolute;z-index:-1;right:0;top:50%;width:min(46rem,64vw);height:auto;transform:translateY(-50%);overflow:visible}
+.rosette path{fill:none;stroke:var(--engrave);stroke-width:.65}
+.rosette .fine{stroke-width:.42;opacity:.85}
+.hero h1{margin:0;font-family:var(--sans);font-weight:700;font-stretch:125%;font-size:clamp(2.6rem,8.2vw,7.25rem);line-height:.94;letter-spacing:-.01em}
+.hero h1 span{display:block}
+.lede{max-width:31rem;text-shadow:0 0 3px var(--paper),0 0 8px var(--paper),0 0 14px var(--paper);margin:clamp(1.4rem,3vh,2rem) 0 0;font-size:clamp(1.15rem,1.6vw,1.32rem);line-height:1.55}
+.lede strong{font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin-top:2rem;font-family:var(--sans)}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:1rem;padding:.8rem 1.35rem;border-radius:999px}
+.btn:hover{background:var(--plum)}
+.actions .plain{font-weight:500;font-size:1rem}
+
+/* sections */
+.band{display:grid;grid-template-columns:var(--meta-col) minmax(0,1fr);gap:var(--gap);padding:clamp(3rem,7vw,5.5rem) 0;border-top:1px solid var(--rule)}
+.band > h2{margin:0;font-family:var(--sans);font-weight:650;font-stretch:112%;font-size:1.3rem;line-height:1.25;position:sticky;top:1.5rem;align-self:start}
+.band > div{max-width:46rem}
+.intro{margin:0 0 2rem;color:var(--muted)}
+
+/* featured work */
+.feature{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1.5rem;padding:0 0 2.75rem}
+.feature + .feature{padding-top:2.75rem;border-top:1px solid var(--rule)}
+.feature .meta{font-family:var(--sans);font-size:.92rem;line-height:1.45;color:var(--muted)}
+.feature .meta b{display:block;color:var(--ink);font-weight:650;font-size:1rem}
+.feature h3{margin:0 0 .6rem;font-family:var(--sans);font-weight:600;font-stretch:100%;font-size:clamp(1.3rem,2.2vw,1.6rem);line-height:1.2;letter-spacing:-.005em}
+.feature p{margin:0 0 .6rem}
+.part{color:var(--muted);font-style:italic}
+.links{font-family:var(--sans);font-size:.98rem;margin-top:.4rem}
+
+/* archive */
+.controls{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center;margin-bottom:1.25rem;font-family:var(--sans)}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem}
+.filters button{font:inherit;font-size:.92rem;font-weight:500;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:999px;padding:.4rem .85rem;cursor:pointer}
+.filters button:hover{border-color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.filters button span{opacity:.7;margin-left:.3rem;font-variant-numeric:tabular-nums}
+.search{font:inherit;font-size:.95rem;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:999px;padding:.4rem .9rem;min-width:13rem;flex:1 1 13rem;max-width:20rem}
+.search::placeholder{color:var(--muted)}
+.count{font-family:var(--sans);font-size:.9rem;color:var(--muted);margin:0 0 .5rem}
+.rows{border-top:1px solid var(--ink)}
+.row{border-bottom:1px solid var(--rule)}
+.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:7rem 5.5rem minmax(0,1fr) 9.5rem;gap:1rem;align-items:baseline;padding:.85rem .5rem;font-family:var(--sans);font-size:.95rem}
+.row summary::-webkit-details-marker{display:none}
+.row summary:hover{background:var(--wash)}
+.row[open] summary{background:var(--wash)}
+.row .t{font-weight:600;font-size:1rem;line-height:1.35}
+.row .sem,.row .typ{color:var(--muted);font-variant-numeric:tabular-nums}
+.row .crs{font-weight:600}
+.row .typ{text-align:right}
+.row .body{padding:.25rem .5rem 1.25rem calc(12.5rem + 2.5rem);background:var(--wash)}
+.row .body p{margin:0 0 .5rem;font-size:1.02rem}
+.empty{padding:1.25rem .5rem;color:var(--muted);font-family:var(--sans)}
+
+/* courses */
+.terms{display:grid;gap:1.75rem}
+.term h3{margin:0 0 .4rem;font-family:var(--sans);font-weight:650;font-size:1rem}
+.term ul{margin:0;padding:0;list-style:none;columns:2 18rem;column-gap:2rem}
+.term li{break-inside:avoid;display:grid;grid-template-columns:4.75rem minmax(0,1fr);gap:.5rem;padding:.2rem 0;font-size:1rem;line-height:1.4}
+.term li b{font-family:var(--sans);font-weight:600;font-size:.92rem;padding-top:.1rem}
+
+/* websites */
+.site{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.75rem;align-items:start}
+.site figure{margin:0;background:var(--wash);padding:.6rem;border-radius:10px}
+.site img{border-radius:5px;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.site h3{margin:0 0 .5rem;font-family:var(--sans);font-weight:600;font-size:1.4rem}
+.site p{margin:0 0 .75rem}
+.site .links a{margin-right:1.25rem}
+
+/* experience */
+.job{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:1.5rem;padding:1.4rem 0}
+.job + .job{border-top:1px solid var(--rule)}
+.job .when{font-family:var(--sans);font-size:.92rem;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:.2rem}
+.job h3{margin:0;font-family:var(--sans);font-weight:600;font-size:1.15rem;line-height:1.3}
+.job .org{margin:0 0 .35rem;color:var(--muted)}
+.job p{margin:.35rem 0 0}
+.steps{margin:.6rem 0 0;padding:0;list-style:none;font-family:var(--sans);font-size:.95rem}
+.steps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;padding:.3rem 0;border-top:1px dotted var(--rule)}
+.steps li span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+.also{margin-top:2rem}
+.also h3{font-family:var(--sans);font-weight:650;font-size:1rem;margin:0 0 .5rem}
+.also ul{margin:0;padding-left:1.1rem}
+
+/* education + skills */
+.edu h3{margin:0;font-family:var(--sans);font-weight:600;font-size:1.15rem}
+.edu p{margin:.3rem 0 0}
+.skills{margin-top:2.5rem;display:grid;gap:1.1rem}
+.skills div{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:1.5rem}
+.skills dt{font-family:var(--sans);font-weight:600;font-size:.98rem}
+.skills dd{margin:0}
+
+/* contact */
+.contact{padding:clamp(3.5rem,8vw,6rem) 0 3rem;border-top:1px solid var(--ink)}
+.contact h2{margin:0;font-family:var(--sans);font-weight:700;font-stretch:125%;font-size:clamp(2rem,5vw,3.5rem);line-height:1}
+.contact p{max-width:34rem;margin:1.25rem 0 0}
+.contact .actions{margin-top:1.75rem}
+.fine-print{margin-top:4rem;font-family:var(--sans);font-size:.85rem;color:var(--muted)}
+
+/* motion: one orchestrated reveal, the rosette drawing itself on load */
+.js .rosette path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.js .rosette.drawn path{stroke-dashoffset:0;transition:stroke-dashoffset 2.2s cubic-bezier(.33,0,.15,1) var(--delay)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rosette path{stroke-dasharray:none;stroke-dashoffset:0;transition:none}
+}
+
+/* small screens */
+@media (max-width:860px){
+  .band{grid-template-columns:1fr;gap:1.5rem}
+  .band > h2{position:static;font-size:1.25rem}
+  .rosette{width:92vw;right:-30vw;top:42%;opacity:.75}
+  .site{grid-template-columns:1fr}
+  .row summary{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t t" "c s";gap:.15rem 1rem}
+  .row .t{grid-area:t}.row .crs{grid-area:c;font-weight:500;color:var(--muted)}.row .sem{grid-area:s;text-align:right}.row .typ{display:none}
+  .row .body{padding:.25rem .5rem 1.25rem}
+}
+@media (max-width:560px){
+  .top{flex-direction:column;align-items:flex-start;gap:.6rem}
+  .feature,.job,.skills div{grid-template-columns:1fr;gap:.4rem}
+  .hero{min-height:0;padding-top:2.5rem}
+  .rosette{width:112vw;right:-60vw;top:52%;opacity:.55}
+}
+@media print{
+  .rosette,.top nav,.controls{display:none}
+  .row .body{display:block}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to my work</a>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#top" aria-label="Syed Tanzim Akhter, back to top">STA</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#websites">Websites</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="name">
+      <svg class="rosette" id="rosette" viewBox="0 0 500 500" aria-hidden="true" focusable="false"></svg>
+      <div>
+        <h1 id="name"><span>Syed Tanzim</span> <span>Akhter</span></h1>
+        <p class="lede">BBA student at <strong>Independent University, Bangladesh</strong>, majoring in finance with a minor in MIS. My coursework finishes in December 2026, and I'm looking for a finance internship to start in January 2027.</p>
+        <div class="actions" id="hero-actions"></div>
+      </div>
+    </section>
+
+    <section class="band" id="work" aria-labelledby="work-h">
+      <h2 id="work-h">Selected work</h2>
+      <div id="featured"></div>
+    </section>
+
+    <section class="band" id="archive" aria-labelledby="archive-h">
+      <h2 id="archive-h">All coursework</h2>
+      <div>
+        <p class="intro">Papers, reports and presentations from my BBA, newest first. Open any entry to read what it covers and which part I did.</p>
+        <div class="controls">
+          <div class="filters" id="filters" role="group" aria-label="Filter by subject"></div>
+          <input class="search" id="search" type="search" placeholder="Search by course or topic" aria-label="Search coursework">
+        </div>
+        <p class="count" id="count" aria-live="polite"></p>
+        <div class="rows" id="rows"></div>
+      </div>
+    </section>
+
+    <section class="band" id="courses" aria-labelledby="courses-h" hidden>
+      <h2 id="courses-h">Courses I've taken</h2>
+      <div class="terms" id="terms"></div>
+    </section>
+
+    <section class="band" id="websites" aria-labelledby="websites-h">
+      <h2 id="websites-h">Websites I've built</h2>
+      <div id="sites"></div>
+    </section>
+
+    <section class="band" id="experience" aria-labelledby="experience-h">
+      <h2 id="experience-h">Experience</h2>
+      <div>
+        <div id="jobs"></div>
+        <div class="also" id="also"></div>
+      </div>
+    </section>
+
+    <section class="band" id="education" aria-labelledby="education-h">
+      <h2 id="education-h">Education and skills</h2>
+      <div>
+        <div class="edu" id="edu"></div>
+        <dl class="skills" id="skills"></dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <h2>Let's talk</h2>
+    <p>If you're hiring finance interns, or want to see any of the papers above in full, get in touch.</p>
+    <div class="actions" id="contact-actions"></div>
+    <p class="fine-print">Updated December 2026. Built with HTML, CSS and JavaScript and hosted on GitHub Pages.</p>
+  </footer>
+</div>
+
+<script>
+/* =====================================================================
+   YOUR CONTENT. Edit this block to update the site; the page builds
+   itself from it. Leave a field as "" to hide it on the page.
+   ===================================================================== */
+
+const PROFILE = {
+  email: "",                 // e.g. "tanzim@example.com"
+  linkedin: "",              // e.g. "https://www.linkedin.com/in/your-name"
+  github: "https://github.com/NoobOggy",
+  cv: ""                     // e.g. "cv.pdf" once you upload your CV to the repo
+};
+
+/* Subjects used by the filter buttons. */
+const AREAS = {
+  finance: "Finance and banking",
+  strategy: "Strategy and marketing",
+  mis: "MIS and technology",
+  other: "Other"
+};
+
+/* One entry per paper, report or presentation.
+   semester: "Spring 2025" / "Summer 2025" / "Autumn 2025"
+   featured: give a number (1, 2, 3...) to show it under Selected work, in that order
+   mine: the part you did, for group work
+   pdf: path to the file in this repo, e.g. "papers/ceramic-capital-structure.pdf" */
+const PAPERS = [
+  {
+    title: "What drives debt in Bangladesh's listed ceramic companies",
+    course: "BUS485", semester: "Autumn 2026", type: "Research report", area: "finance",
+    group: "Group of 6",
+    summary: "A regression study of capital structure, with total debt as the dependent variable and six explanatory variables taken from a published base paper. It uses yearly data for 2021 to 2025 from five ceramic companies listed on the Dhaka Stock Exchange: Shinepukur, Fu-Wang, Monno, RAK Ceramics and Standard Ceramic.",
+    mine: "Findings and discussion of the regression results.",
+    featured: 1, pdf: ""
+  },
+  {
+    title: "Islami Bank Bangladesh PLC: a financial review",
+    course: "FIN402", semester: "Autumn 2026", type: "Report and presentation", area: "finance",
+    group: "Group project",
+    summary: "A review of Islami Bank Bangladesh PLC for Islamic Banking and Finance, built on a dataset the group compiled in Excel from the bank's published figures.",
+    mine: "Provisioning shortfall and borrower concentration.",
+    featured: 2, pdf: ""
+  },
+  {
+    title: "An overview of the mutual fund industry of Bangladesh",
+    course: "FIN405", semester: "Autumn 2026", type: "Term paper", area: "finance",
+    group: "Group of 3",
+    summary: "A term paper for Management of Financial Institutions describing how Bangladesh's mutual fund industry is organised and how it developed.",
+    mine: "In the presentation: the introduction and the industry's evolution.",
+    featured: 3, pdf: ""
+  },
+  {
+    title: "Bangladesh's smartphone industry through Porter's Five Forces",
+    course: "MGT490", semester: "Autumn 2026", type: "Report", area: "strategy",
+    group: "Group project",
+    summary: "An industry competitiveness analysis for Strategic Management, rating the smartphone market in Bangladesh on each of Porter's five forces.",
+    mine: "",
+    featured: 4, pdf: ""
+  },
+  {
+    title: "Square Toiletries (Meril) and NIVEA: a strategic comparison",
+    course: "MGT490", semester: "Autumn 2026", type: "Presentation", area: "strategy",
+    group: "Group of 6",
+    summary: "A comparison of a local and a global player in Bangladesh's personal-care market, Square Toiletries' Meril brand and Beiersdorf's NIVEA.",
+    mine: "", pdf: ""
+  },
+  {
+    title: "Meril Petroleum Jelly: product competitive analysis",
+    course: "", semester: "Autumn 2026", type: "Presentation", area: "strategy",
+    group: "Group of 6",
+    summary: "How Meril Petroleum Jelly competes with rival brands, ending with a SWOT analysis and recommendations.",
+    mine: "The way forward: the SWOT analysis and recommendations.", pdf: ""
+  },
+  {
+    title: "Designing a small office network",
+    course: "MIS430", semester: "Autumn 2026", type: "Report", area: "mis",
+    group: "Group project",
+    summary: "A network built and tested in Cisco Packet Tracer, with an analysis of Windows networking commands, for Data Communication and Networking.",
+    mine: "", pdf: ""
+  },
+  {
+    title: "How two-factor authentication improves security",
+    course: "MIS430", semester: "Autumn 2026", type: "Presentation", area: "mis",
+    group: "Solo",
+    summary: "A five-minute talk on what two-factor authentication adds to a password and the attacks it stops.",
+    mine: "", pdf: ""
+  },
+  {
+    title: "Bangladesh Bank and the policy rate",
+    course: "", semester: "Summer 2026", type: "Presentation", area: "finance",
+    group: "Group of 5",
+    summary: "What the policy (repo) rate is, the aims of monetary policy in Bangladesh, how Bangladesh Bank moves the rate under different inflation scenarios, and how that feeds through to consumption and investment.",
+    mine: "", pdf: ""
+  }
+];
+
+/* Courses taken. One line per course: ["CODE", "Course name"].
+   They are grouped by subject automatically from the code's letters (FIN, ACN, MGT...). */
+const COURSES = [
+  ["FIN402", "Islamic Banking and Finance"],
+  ["FIN405", "Management of Financial Institutions"],
+  ["MGT490", "Strategic Management"],
+  ["MIS430", "Data Communication and Networking"]
+];
+
+/* Subject names for course-code prefixes. Codes with an unlisted prefix go under "Other courses". */
+const SUBJECTS = [
+  ["Finance", ["FIN", "BNK"]],
+  ["Accounting", ["ACN", "ACC", "ACT"]],
+  ["Management and HR", ["MGT", "HRM", "BUS", "INB", "SCM"]],
+  ["Marketing", ["MKT"]],
+  ["MIS and technology", ["MIS", "CSE", "CSC", "CIS"]],
+  ["Economics", ["ECN", "ECO"]],
+  ["Mathematics and statistics", ["MAT", "STA", "BST", "QTM"]],
+  ["Language and communication", ["ENG", "BAN", "COM"]]
+];
+
+const WEBSITES = [
+  {
+    name: "CactoVilla",
+    year: "2025",
+    image: "assets/cactovilla.jpg",
+    alt: "CactoVilla home page: a dark green storefront with a potted succulent and the headline Bring home a little desert with CactoVilla.",
+    summary: "An online storefront for a small cactus and succulent shop in Rangpur. Visitors browse the plants, add them to a cart and place the order through Facebook Messenger.",
+    stack: "HTML, CSS and JavaScript, hosted on GitHub Pages.",
+    live: "https://nooboggy.github.io/cactovilla/",
+    code: "https://github.com/NoobOggy/cactovilla"
+  }
+];
+
+const JOBS = [
+  {
+    role: "Student on Duty", org: "Department of Public Health, Independent University, Bangladesh",
+    when: "Apr 2025 – now", note: ""
+  },
+  {
+    role: "DBM and Finance Executive", org: "Independent HR Society (IHRS), IUB",
+    when: "Nov 2024 – now",
+    note: "Plan budgets for the club and record its transactions, and keep the club's internal records up to date.",
+    steps: [["DBM and Finance Executive", "Apr 2026 – now"], ["Knight", "Jun 2025 – Mar 2026"], ["Team Member", "Nov 2024 – May 2025"]]
+  },
+  {
+    role: "Event Management Executive", org: "Hult Prize at IUB",
+    when: "2025 – 2026", note: ""
+  },
+  {
+    role: "Graphic Design Intern", org: "Inspired IT, Rangpur",
+    when: "May – Aug 2022", note: "Designed T-shirts."
+  }
+];
+
+const ALSO = [
+  "Competed in two business case competitions.",
+  "Volunteered on the reception team at IUB's 26th Convocation."
+];
+
+const EDUCATION = {
+  degree: "Bachelor of Business Administration",
+  school: "Independent University, Bangladesh",
+  detail: "Major in finance, minor in management information systems. 2023 – 2026, with coursework ending in December 2026."
+};
+
+const SKILLS = [
+  ["Finance", "Financial statement and bank analysis, regression analysis, industry and competitive analysis"],
+  ["Tools", "Microsoft Excel, Cisco Packet Tracer, HTML, CSS and JavaScript, GitHub"],
+  ["Design", "Graphic and apparel design"]
+];
+
+/* =====================================================================
+   PAGE BUILDING. You shouldn't need to edit below this line.
+   ===================================================================== */
+document.documentElement.classList.add("js");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TERM = {Spring:1, Summer:2, Autumn:3, Fall:3};
+const semKey = s => { const [t, y] = String(s).split(" "); return (+y || 0) * 10 + (TERM[t] || 0); };
+const $ = id => document.getElementById(id);
+
+function contactLinks(primaryEmail) {
+  const out = [];
+  if (PROFILE.email) out.push(`<a class="btn" href="mailto:${esc(PROFILE.email)}">${primaryEmail ? "Email me" : esc(PROFILE.email)}</a>`);
+  if (PROFILE.cv) out.push(`<a class="plain" href="${esc(PROFILE.cv)}" download>Download my CV (PDF)</a>`);
+  if (PROFILE.linkedin) out.push(`<a class="plain" href="${esc(PROFILE.linkedin)}" rel="noopener">LinkedIn</a>`);
+  if (PROFILE.github) out.push(`<a class="plain" href="${esc(PROFILE.github)}" rel="noopener">GitHub</a>`);
+  return out.join("");
+}
+$("hero-actions").innerHTML = (PROFILE.email ? "" : `<a class="btn" href="#work">See my work</a>`) + contactLinks(true);
+$("contact-actions").innerHTML = contactLinks(false);
+
+/* featured */
+const featured = PAPERS.filter(p => p.featured).sort((a, b) => a.featured - b.featured);
+$("featured").innerHTML = featured.map(p => `
+  <article class="feature">
+    <div class="meta">${p.course ? `<b>${esc(p.course)}</b>` : ""}${esc(p.semester)}<br>${esc(p.type)}</div>
+    <div>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.summary)}</p>
+      ${p.mine ? `<p class="part">My part: ${esc(p.mine)}</p>` : ""}
+      ${p.pdf ? `<p class="links"><a href="${esc(p.pdf)}">Read the paper (PDF)</a></p>` : ""}
+    </div>
+  </article>`).join("");
+
+/* archive */
+const sorted = [...PAPERS].sort((a, b) => semKey(b.semester) - semKey(a.semester));
+let area = "all", query = "";
+function drawFilters() {
+  const keys = ["all", ...Object.keys(AREAS).filter(k => PAPERS.some(p => p.area === k))];
+  $("filters").innerHTML = keys.map(k => {
+    const n = k === "all" ? PAPERS.length : PAPERS.filter(p => p.area === k).length;
+    return `<button type="button" data-area="${k}" aria-pressed="${k === area}">${k === "all" ? "All" : esc(AREAS[k])}<span>${n}</span></button>`;
+  }).join("");
+}
+function drawRows() {
+  const q = query.trim().toLowerCase();
+  const list = sorted.filter(p => (area === "all" || p.area === area) &&
+    (!q || [p.title, p.course, p.semester, p.type, p.summary].join(" ").toLowerCase().includes(q)));
+  $("count").textContent = `Showing ${list.length} of ${PAPERS.length}`;
+  $("rows").innerHTML = list.length ? list.map(p => `
+    <details class="row">
+      <summary>
+        <span class="sem">${esc(p.semester)}</span>
+        <span class="crs">${esc(p.course)}</span>
+        <span class="t">${esc(p.title)}</span>
+        <span class="typ">${esc(p.type)}</span>
+      </summary>
+      <div class="body">
+        <p>${esc(p.summary)}</p>
+        <p class="part">${esc(p.group)}${p.mine ? `. My part: ${esc(p.mine)}` : "."}</p>
+        ${p.pdf ? `<p class="links"><a href="${esc(p.pdf)}">Read the paper (PDF)</a></p>` : ""}
+      </div>
+    </details>`).join("") : `<p class="empty">Nothing matches that search. Try a course code such as FIN405.</p>`;
+}
+$("filters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  area = b.dataset.area; drawFilters(); drawRows();
+  $("filters").querySelector(`[data-area="${area}"]`).focus();
+});
+$("search").addEventListener("input", e => { query = e.target.value; drawRows(); });
+drawFilters(); drawRows();
+
+/* courses */
+if (COURSES.length) {
+  const groups = new Map(SUBJECTS.map(([name]) => [name, []]));
+  groups.set("Other courses", []);
+  COURSES.forEach(([code, name]) => {
+    const prefix = String(code).replace(/[^A-Za-z]/g, "").toUpperCase();
+    const hit = SUBJECTS.find(([, pre]) => pre.includes(prefix));
+    groups.get(hit ? hit[0] : "Other courses").push([code, name]);
+  });
+  $("courses").hidden = false;
+  $("terms").innerHTML = [...groups].filter(([, list]) => list.length).map(([subject, list]) => `
+    <div class="term"><h3>${esc(subject)}</h3>
+      <ul>${list.sort((a, b) => a[0].localeCompare(b[0], undefined, {numeric: true})).map(([code, name]) => `<li><b>${esc(code)}</b> ${esc(name)}</li>`).join("")}</ul>
+    </div>`).join("");
+}
+
+/* websites */
+$("sites").innerHTML = WEBSITES.map(s => `
+  <article class="site">
+    <figure><img src="${esc(s.image)}" alt="${esc(s.alt)}" width="1280" height="800"></figure>
+    <div>
+      <h3>${esc(s.name)}</h3>
+      <p>${esc(s.summary)}</p>
+      <p class="part">${esc(s.stack)}</p>
+      <p class="links"><a href="${esc(s.live)}" rel="noopener">Visit the site</a> <a href="${esc(s.code)}" rel="noopener">View the code</a></p>
+    </div>
+  </article>`).join("");
+
+/* experience */
+$("jobs").innerHTML = JOBS.map(j => `
+  <article class="job">
+    <div class="when">${esc(j.when)}</div>
+    <div>
+      <h3>${esc(j.role)}</h3>
+      <p class="org">${esc(j.org)}</p>
+      ${j.note ? `<p>${esc(j.note)}</p>` : ""}
+      ${j.steps ? `<ul class="steps" aria-label="Roles held">${j.steps.map(([r, w]) => `<li><span>${esc(r)}</span><span>${esc(w)}</span></li>`).join("")}</ul>` : ""}
+    </div>
+  </article>`).join("");
+$("also").innerHTML = ALSO.length ? `<h3>Also</h3><ul>${ALSO.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : "";
+
+/* education and skills */
+$("edu").innerHTML = `<h3>${esc(EDUCATION.degree)}</h3><p class="org">${esc(EDUCATION.school)}</p><p>${esc(EDUCATION.detail)}</p>`;
+$("skills").innerHTML = SKILLS.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+
+/* guilloche rosette, the engraved pattern printed on banknotes */
+(function rosette() {
+  const svg = $("rosette"), NS = "http://www.w3.org/2000/svg", C = 250, N = 900, TAU = Math.PI * 2;
+  const paths = [];
+  const ring = (fn, cls) => {
+    let d = "";
+    for (let i = 0; i <= N; i++) {
+      const t = i / N * TAU, r = fn(t);
+      d += (i ? "L" : "M") + (C + r * Math.cos(t)).toFixed(2) + " " + (C + r * Math.sin(t)).toFixed(2);
+    }
+    paths.push([d + "Z", cls]);
+  };
+  // outer woven band
+  for (let k = 0; k < 12; k++) ring(t => 212 + 20 * Math.sin(36 * t + k * TAU / 24) * (0.75 + 0.25 * Math.cos(6 * t)), "");
+  // middle band, finer and counter-phased
+  for (let k = 0; k < 10; k++) ring(t => 150 + 15 * Math.sin(24 * t - k * TAU / 20) + 6 * Math.sin(8 * t), "fine");
+  // inner rosette
+  for (let k = 0; k < 8; k++) ring(t => 78 + 30 * Math.sin(12 * t + k * TAU / 16) * Math.cos(t * 2 + k * 0.2) ** 2, "fine");
+  // framing circles
+  [242, 186, 118, 40].forEach(r => ring(() => r, "fine"));
+
+  svg.innerHTML = paths.map(([d, cls]) => `<path d="${d}"${cls ? ` class="${cls}"` : ""}/>`).join("");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+  [...svg.querySelectorAll("path")].forEach((p, i) => {
+    p.style.setProperty("--len", Math.ceil(p.getTotalLength()));
+    p.style.setProperty("--delay", (i * 0.03).toFixed(3) + "s");
+  });
+  requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.add("drawn")));
+})();
+</script>
+</body>
+</html>
