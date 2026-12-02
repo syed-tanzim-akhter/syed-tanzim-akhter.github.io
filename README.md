@@ -1,6 +1,6 @@
 # Syed Tanzim Akhter — portfolio
 
-Live at **https://nooboggy.github.io**
+Live at **https://syed-tanzim-akhter.github.io**
 
 A plain HTML/CSS/JavaScript site with no build step, hosted free on GitHub Pages.
 
@@ -43,7 +43,7 @@ updates within a minute or two.
 
 ## Publishing on GitHub Pages
 
-1. The repository must be named exactly `NoobOggy.github.io` and set to public.
+1. The repository must be named exactly `syed-tanzim-akhter.github.io` and set to public.
 2. Upload these files to the root of the repository.
 3. Go to **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, select **main** and **/ (root)**, then click **Save**.
-4. The site appears at https://nooboggy.github.io after a minute or two.
+4. The site appears at https://syed-tanzim-akhter.github.io after a minute or two.
