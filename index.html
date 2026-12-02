@@ -492,7 +492,7 @@ const COURSES = [
   ["FIN461", "Financial Derivatives"],
   ["FIN480", "International Financial Management"],
   ["ACN201", "Principles of Accounting"],
-  ["ACN202", "Management of Accounting"],
+  ["ACN202", "Management Accounting"],
   ["MIS401", "Database Management"],
   ["MIS405", "MIS and System Analysis"],
   ["MIS430", "Data Communication and Networking"],
@@ -538,7 +538,7 @@ const SUBJECTS = [
 
 /* Subjects used by the filter buttons in "All report works". */
 const AREAS = {
-  finance: "Finance and banking",
+  finance: "Finance, accounting and economics",
   business: "Business and strategy",
   mis: "MIS and technology",
   other: "Law and field study"
@@ -561,21 +561,63 @@ const REPORTS = [
     pdf: ""
   },
   {
-    course: "FIN201", area: "finance", featured: 3,
+    course: "FIN201", area: "finance", featured: 4,
     title: "Financial performance of four listed companies, 2019 to 2023",
     summary: "Thirteen ratios covering profitability, efficiency, liquidity and leverage for Eastern Lubricants Blenders, Khulna Power Company, Dhaka Electric Supply Company and Baraka Power, with recommendations on investment, creditworthiness and lending risk.",
     pdf: ""
   },
   {
-    course: "FIN402", area: "finance", featured: 4,
+    course: "FIN402", area: "finance", featured: 5,
     title: "Islami Bank Bangladesh PLC: a financial review",
     summary: "A review of Islami Bank Bangladesh PLC built on a dataset compiled in Excel from the bank's published figures, covering issues such as provisioning shortfall and borrower concentration.",
     pdf: ""
   },
   {
-    course: "MIS401", area: "mis", featured: 5,
+    course: "MIS401", area: "mis", featured: 6,
     title: "Database business case, SQL implementation and management report",
     summary: "A database for a delivery company with five entities (customers, merchants, riders, orders and payments) and eight SQL queries on rider performance, customer loyalty, high-value cash-on-delivery orders and delivery trends, turned into recommendations on hub expansion, delivery, loyalty and payouts.",
+    pdf: ""
+  },
+  {
+    course: "FIN480", area: "finance", featured: 3,
+    title: "A local firm going global: Walton's expansion into Panama",
+    summary: "An assessment of Walton taking its business to Panama: political and economic risk, foreign exchange risk and currency volatility, and the cash flow and financing strategies the expansion would need.",
+    pdf: ""
+  },
+  {
+    course: "INB301", area: "business", featured: 7,
+    title: "Taking Mojo to Nepal: internationalising a Bangladeshi product",
+    summary: "A strategic plan to take Mojo, Akij Food and Beverage's flagship soft drink, into Nepal's soft drink market, covering market selection, entry mode and localisation in light of current economic and geopolitical factors.",
+    pdf: ""
+  },
+  {
+    course: "ACN202", area: "finance",
+    title: "CVP analysis and budgeting for HydroPure",
+    summary: "Cost-volume-profit analysis and quarterly budgets for 2025 and the first half of 2026 for a seasonal energy drink, planned around a USD 250,000 profit target.",
+    pdf: ""
+  },
+  {
+    course: "FIN460", area: "finance",
+    title: "Virtual stock trading",
+    summary: "An individual report on a virtual trading exercise: building a share portfolio from BDT 100,000 of virtual capital, tracking its value over the trading period and reflecting on what it showed about how the stock market works.",
+    pdf: ""
+  },
+  {
+    course: "ECN202", area: "finance",
+    title: "Trends in Bangladesh's macroeconomy",
+    summary: "An individual analysis plotting time-series trends in Bangladesh's real GDP, consumer price inflation, remittance inflows as a share of GDP and purchasing power parity.",
+    pdf: ""
+  },
+  {
+    course: "HRM301", area: "business",
+    title: "Digital transformation in HRM",
+    summary: "How technology such as HRIS, AI, data analytics and online communication platforms is moving HR from administration to strategy, with insights from interviews with professionals across industries in Bangladesh.",
+    pdf: ""
+  },
+  {
+    course: "MIS465", area: "mis",
+    title: "E-business structure comparison: Amazon and Walmart",
+    summary: "A side-by-side comparison of Amazon and Walmart: mission and vision, value proposition, services, online and offline advertising, and their e-business and revenue models.",
     pdf: ""
   },
   {
