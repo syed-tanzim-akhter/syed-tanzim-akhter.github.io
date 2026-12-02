@@ -220,7 +220,10 @@ a:hover{text-decoration-thickness:2px}
 
     <section class="band" id="courses" aria-labelledby="courses-h" hidden>
       <h2 id="courses-h">Courses I've taken</h2>
-      <div class="terms" id="terms"></div>
+      <div>
+        <p class="intro" id="courses-intro"></p>
+        <div class="terms" id="terms"></div>
+      </div>
     </section>
 
     <section class="band" id="websites" aria-labelledby="websites-h">
@@ -350,24 +353,61 @@ const PAPERS = [
 ];
 
 /* Courses taken. One line per course: ["CODE", "Course name"].
-   They are grouped by subject automatically from the code's letters (FIN, ACN, MGT...). */
+   They are grouped by subject automatically from the code's letters (FIN, ACN, MGT...).
+   To put a course in a different group, add the group name as a third item. */
 const COURSES = [
+  ["FIN201", "Introduction to Finance"],
+  ["FIN303", "Corporate Finance"],
+  ["FIN304", "Data Analytics"],
+  ["FIN401", "Banking and Finance"],
   ["FIN402", "Islamic Banking and Finance"],
   ["FIN405", "Management of Financial Institutions"],
+  ["FIN460", "Investment Management"],
+  ["FIN461", "Financial Derivatives"],
+  ["FIN480", "International Financial Management"],
+  ["ACN201", "Principles of Accounting"],
+  ["ACN202", "Management of Accounting"],
+  ["MIS401", "Database Management"],
+  ["MIS405", "MIS and System Analysis"],
+  ["MIS430", "Data Communication and Networking"],
+  ["MIS441", "Accounting Information Systems"],
+  ["MIS442", "Management Information System"],
+  ["MIS465", "E-commerce and Web Applications"],
+  ["CIS101", "Fundamentals of Computer System"],
+  ["BUS201", "Introduction to Business"],
+  ["BUS360", "Introduction to Business Law"],
+  ["BUS485", "Business Research Methods"],
+  ["MGT201", "Principles of Management"],
+  ["MGT330", "Introduction to Product and Operation Management"],
   ["MGT490", "Strategic Management"],
-  ["MIS430", "Data Communication and Networking"]
+  ["HRM301", "Introduction to Human Resource Management"],
+  ["INB301", "International Business"],
+  ["MKT201", "Principles of Marketing"],
+  ["ECN201", "Principles of Microeconomics"],
+  ["ECN202", "Principles of Macroeconomics"],
+  ["MAT101", "Intermediate University Mathematics II"],
+  ["MAT211", "Probability and Statistics"],
+  ["BUS202", "Business Mathematics", "Mathematics and statistics"],
+  ["ENG102", "English Reading Skills"],
+  ["ENG105", "Business English"],
+  ["CMN201", "Introduction to Communication"],
+  ["FRN101", "Elementary French I"],
+  ["NCH101", "National Culture and Heritage I"],
+  ["ENV101", "Introduction to Environmental Science"],
+  ["BIO100", "Discoveries in Biology"],
+  ["LFE201", "Live-in-Field Experience"]
 ];
 
-/* Subject names for course-code prefixes. Codes with an unlisted prefix go under "Other courses". */
+/* Subject names for course-code prefixes, in the order they appear on the page. */
 const SUBJECTS = [
   ["Finance", ["FIN", "BNK"]],
   ["Accounting", ["ACN", "ACC", "ACT"]],
-  ["Management and HR", ["MGT", "HRM", "BUS", "INB", "SCM"]],
-  ["Marketing", ["MKT"]],
-  ["MIS and technology", ["MIS", "CSE", "CSC", "CIS"]],
+  ["MIS and technology", ["MIS", "CIS", "CSE", "CSC"]],
+  ["Business, management and marketing", ["BUS", "MGT", "HRM", "INB", "MKT", "SCM"]],
   ["Economics", ["ECN", "ECO"]],
   ["Mathematics and statistics", ["MAT", "STA", "BST", "QTM"]],
-  ["Language and communication", ["ENG", "BAN", "COM"]]
+  ["Communication and languages", ["ENG", "CMN", "COM", "FRN", "BAN"]],
+  ["General education", ["NCH", "ENV", "BIO", "LFE", "PHY", "CHE", "SOC", "HIS", "PSY"]]
 ];
 
 const WEBSITES = [
@@ -496,12 +536,14 @@ drawFilters(); drawRows();
 if (COURSES.length) {
   const groups = new Map(SUBJECTS.map(([name]) => [name, []]));
   groups.set("Other courses", []);
-  COURSES.forEach(([code, name]) => {
+  COURSES.forEach(([code, name, group]) => {
     const prefix = String(code).replace(/[^A-Za-z]/g, "").toUpperCase();
     const hit = SUBJECTS.find(([, pre]) => pre.includes(prefix));
-    groups.get(hit ? hit[0] : "Other courses").push([code, name]);
+    const key = group && groups.has(group) ? group : hit ? hit[0] : "Other courses";
+    groups.get(key).push([code, name]);
   });
   $("courses").hidden = false;
+  $("courses-intro").textContent = `${COURSES.length} courses across my BBA, grouped by subject.`;
   $("terms").innerHTML = [...groups].filter(([, list]) => list.length).map(([subject, list]) => `
     <div class="term"><h3>${esc(subject)}</h3>
       <ul>${list.sort((a, b) => a[0].localeCompare(b[0], undefined, {numeric: true})).map(([code, name]) => `<li><b>${esc(code)}</b> ${esc(name)}</li>`).join("")}</ul>
