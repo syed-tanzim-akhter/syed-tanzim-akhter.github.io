@@ -10,8 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://syed-tanzim-akhter.github.io/">
 <meta property="og:image" content="https://syed-tanzim-akhter.github.io/assets/photo.jpg">
-<meta name="theme-color" content="#0B1D3A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E2240'/%3E%3Cpath d='M18 44V30M18 30v-4M32 40V22M32 22v-5M46 34V16M46 16v-4' stroke='%23C8A04A' stroke-width='2.5' stroke-linecap='round'/%3E%3Crect x='14' y='30' width='8' height='10' fill='%23C8A04A'/%3E%3Crect x='28' y='22' width='8' height='14' fill='%23C8A04A'/%3E%3Crect x='42' y='16' width='8' height='14' fill='%23C8A04A'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#133A31">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23133A31'/%3E%3Cpath d='M18 44V30M18 30v-4M32 40V22M32 22v-5M46 34V16M46 16v-4' stroke='%23ECEFE8' stroke-width='2.5' stroke-linecap='round'/%3E%3Crect x='14' y='30' width='8' height='10' fill='%23ECEFE8'/%3E%3Crect x='28' y='22' width='8' height='14' fill='%23ECEFE8'/%3E%3Crect x='42' y='16' width='8' height='14' fill='%23ECEFE8'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/portrait.webp" as="image" type="image/webp">
@@ -21,24 +21,17 @@
 @font-face{font-family:"Source Serif 4";src:url("fonts/source-serif-4-italic.woff2") format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
 
 :root{
-  /* Theme: investment bank, navy and gold */
-  --paper:#F6F3EC;      /* ivory page */
-  --card:#FFFFFF;       /* raised surfaces */
-  --wash:#EFEAE0;       /* alternate sections, open rows */
-  --ink:#0E2240;        /* navy text */
-  --ink-2:#1B3A66;
-  --navy-1:#0B1D3A;     /* hero gradient */
-  --navy-2:#13305C;
-  --navy-3:#1C4277;
-  --gold:#C8A04A;       /* buttons, accents on navy */
-  --gold-soft:#D9C08A;  /* gold text on navy */
-  --muted:#5A6577;
-  --up:#7A5C16;         /* gold-brown text on ivory */
-  --down:#9B3D3D;
-  --mint:#D9C08A;
-  --plum:#7A5C16;       /* links, focus */
-  --rule:#DDD6C8;
-  --shadow:0 1px 2px rgba(14,34,64,.06),0 10px 24px -16px rgba(14,34,64,.25);
+  --paper:#ECEFE8;      /* security-paper green-grey */
+  --card:#F5F7F2;       /* raised surfaces */
+  --wash:#DFE6DC;       /* open rows */
+  --ink:#133A31;        /* banknote green */
+  --ink-2:#1E5246;      /* lighter ink for depth */
+  --muted:#4C6359;
+  --up:#3C7A6A;         /* rising candles */
+  --down:#A3506F;       /* falling candles */
+  --mint:#9CC9B6;       /* light lines on dark green */
+  --plum:#6E2F5F;       /* links, focus */
+  --rule:#C3CFC5;
   --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
   --meta-col:11rem;
@@ -209,46 +202,6 @@ ul{margin:0}
 .reach dt{font-family:var(--sans);font-weight:600;font-size:.9rem;color:var(--mint)}
 .reach dd{margin:0;font-size:1.1rem;overflow-wrap:anywhere}
 .fine-print{grid-column:1 / -1;margin:1.5rem 0 0;font-family:var(--sans);font-size:.85rem;color:rgba(236,239,232,.6)}
-
-
-/* ===== Theme: investment bank ===== */
-body{overflow-x:clip}
-/* navy hero across the full width */
-body > div.wrap:first-of-type{position:relative;isolation:isolate}
-body > div.wrap:first-of-type::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-2;
-  background:radial-gradient(700px 420px at 88% 18%,rgba(200,160,74,.28),transparent 62%),linear-gradient(135deg,var(--navy-1) 0%,var(--navy-2) 60%,var(--navy-3) 100%)}
-.top .mark,.top nav a{color:#F6F3EC}
-.top nav a:hover{color:var(--gold-soft)}
-.hero h1{color:#fff}
-.role{color:var(--gold-soft)}
-.lede{color:#D3DAE6;text-shadow:none}
-.btn{background:var(--gold);color:var(--navy-1)}
-.btn:hover{background:#DDB862}
-.actions .plain{background:transparent;color:#E8D3A0}
-.top :focus-visible,.hero :focus-visible,.figures :focus-visible,.contact :focus-visible{outline-color:#E8C770}
-.chart .grid{stroke:rgba(255,255,255,.14)}
-.chart .up{fill:var(--gold);stroke:var(--gold)}
-.chart .down{fill:#7F95BA;stroke:#7F95BA}
-.chart .ma{stroke:#fff;opacity:.55}
-.photo{box-shadow:0 0 0 4px rgba(200,160,74,.55),0 30px 60px -24px rgba(0,0,0,.6)}
-.status{border-color:var(--gold)}
-.figures{background:var(--ink)}
-.figures b::after{border-bottom-color:var(--gold)}
-.figures b small{color:var(--gold-soft)}
-/* alternating section shades, like rows on a statement */
-main .band{border-top:0}
-main .band:nth-of-type(even){background:var(--wash);box-shadow:0 0 0 100vmax var(--wash);clip-path:inset(0 -100vmax)}
-.mini article,.report,.honours li,.steps,.chips li{box-shadow:var(--shadow)}
-.report::before{background:var(--gold)}
-.report .course b{background:var(--ink)}
-.ladder li:nth-child(1) .bar{background:#4A6A9B}
-.ladder li:nth-child(2) .bar{background:var(--ink-2)}
-.ladder li:nth-child(3) .bar{background:var(--ink)}
-.ladder li .bar.expected{background:repeating-linear-gradient(135deg,var(--ink) 0 10px,var(--gold) 10px 12px)}
-.contact{background:linear-gradient(135deg,var(--navy-1),var(--navy-2));color:#F6F3EC}
-.reach dt{color:var(--gold-soft)}
-.row summary:hover{background:#F9F6EF}
-.row[open] summary,.row .body{background:#fff}
 
 /* motion: one orchestrated reveal, the hero chart printing left to right on load */
 .js .chart .candle{opacity:0}
@@ -518,11 +471,11 @@ const CERTS = [
 
 /* Skills by group. c is the colour of the group's marker. */
 const SKILLS = [
-  { group: "Finance", c: "#C8A04A", items: ["Financial statement analysis", "Ratio analysis", "Capital budgeting", "WACC calculation", "Bank performance analysis", "Budgeting", "Expense tracking", "Sponsorship fund handling", "Regression analysis"] },
-  { group: "Data and research", c: "#1B3A66", items: ["Data collection", "Data entry", "Data cleaning and organisation", "Data analysis", "Survey data handling and reporting", "SQL queries", "Database design", "Academic and online research", "Literature review", "Field research"] },
-  { group: "Tools", c: "#4A6A9B", items: ["Microsoft Excel", "Microsoft Word", "Microsoft PowerPoint", "Google Workspace", "SQL", "Cisco Packet Tracer", "Adobe Photoshop", "Adobe Illustrator", "Canva"] },
-  { group: "Administration and records", c: "#9B3D3D", items: ["Records management", "Official documentation", "Admission processing", "Viva scheduling and coordination", "Applicant and student guidance", "Office administration", "Faculty support", "Stakeholder liaison"] },
-  { group: "Professional", c: "#5A6577", items: ["Communication", "Interpersonal skills", "Teamwork and collaboration", "Leadership", "Event coordination", "Time management", "Problem solving", "Attention to detail", "Client and student communication"] }
+  { group: "Finance", c: "#3C7A6A", items: ["Financial statement analysis", "Ratio analysis", "Capital budgeting", "WACC calculation", "Bank performance analysis", "Budgeting", "Expense tracking", "Sponsorship fund handling", "Regression analysis"] },
+  { group: "Data and research", c: "#1E5246", items: ["Data collection", "Data entry", "Data cleaning and organisation", "Data analysis", "Survey data handling and reporting", "SQL queries", "Database design", "Academic and online research", "Literature review", "Field research"] },
+  { group: "Tools", c: "#6E2F5F", items: ["Microsoft Excel", "Microsoft Word", "Microsoft PowerPoint", "Google Workspace", "SQL", "Cisco Packet Tracer", "Adobe Photoshop", "Adobe Illustrator", "Canva"] },
+  { group: "Administration and records", c: "#A3506F", items: ["Records management", "Official documentation", "Admission processing", "Viva scheduling and coordination", "Applicant and student guidance", "Office administration", "Faculty support", "Stakeholder liaison"] },
+  { group: "Professional", c: "#4C6359", items: ["Communication", "Interpersonal skills", "Teamwork and collaboration", "Leadership", "Event coordination", "Time management", "Problem solving", "Attention to detail", "Client and student communication"] }
 ];
 
 /* Courses taken. One line per course: ["CODE", "Course name"].
