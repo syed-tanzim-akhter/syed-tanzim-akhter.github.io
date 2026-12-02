@@ -77,17 +77,10 @@ ul{margin:0}
 .btn:hover{background:var(--plum)}
 .actions .plain{font-weight:500;font-size:1rem;background:var(--paper);padding:0 .15rem}
 
-/* portrait: cut-out photo inside an arch of dark green with its own price line */
-.arch-wrap{position:relative;justify-self:end;width:100%;max-width:22rem;padding-bottom:1.4rem}
-.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 18px 18px;overflow:hidden;isolation:isolate;
-  background:radial-gradient(120% 75% at 50% 8%,#2A6A5A 0%,var(--ink-2) 38%,var(--ink) 75%);
-  box-shadow:0 30px 60px -30px rgba(19,58,49,.65)}
-.arch::before{content:"";position:absolute;inset:10px;border-radius:999px 999px 12px 12px;border:1px solid rgba(156,201,182,.28);z-index:1;pointer-events:none}
-.arch svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.arch svg .g{stroke:rgba(156,201,182,.16);stroke-width:1;vector-effect:non-scaling-stroke}
-.arch svg .area{fill:url(#archFill)}
-.arch svg .line{fill:none;stroke:var(--mint);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.8}
-.arch img{position:absolute;z-index:2;left:50%;bottom:0;width:108%;max-width:none;transform:translateX(-50%)}
+/* portrait: square photo with a soft shadow */
+.photo-wrap{position:relative;justify-self:end;width:100%;max-width:23rem;padding-bottom:1.4rem}
+.photo{margin:0;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--wash);box-shadow:0 0 0 1px rgba(19,58,49,.12),0 30px 60px -28px rgba(19,58,49,.6)}
+.photo img{width:100%;height:100%;object-fit:cover}
 .status{position:absolute;z-index:3;left:50%;bottom:0;margin:0;transform:translateX(-50%);display:flex;align-items:center;gap:.55rem;white-space:nowrap;background:var(--card);color:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:.5rem 1rem;font-family:var(--sans);font-size:.88rem;font-weight:600;box-shadow:0 8px 20px -12px rgba(19,58,49,.6)}
 .status i{width:.55rem;height:.55rem;border-radius:50%;background:#2FA36B;box-shadow:0 0 0 3px rgba(47,163,107,.22)}
 
@@ -231,7 +224,7 @@ ul{margin:0}
   .band{grid-template-columns:1fr;gap:1.5rem}
   .band > h2{position:static;font-size:1.3rem}
   .hero-grid{grid-template-columns:1fr;min-height:0;gap:2rem}
-  .arch-wrap{justify-self:center;max-width:17rem;order:-1}
+  .photo-wrap{justify-self:center;max-width:17rem;order:-1}
   .chart{display:none}
   .reports,.mini,.skillgrid,.honours{grid-template-columns:1fr}
   .contact .wrap{grid-template-columns:1fr}
@@ -283,11 +276,10 @@ ul{margin:0}
         <p class="lede">Final-year student at Independent University, Bangladesh, turning financial data into decision-ready analysis. My coursework finishes in December 2026, and I'm looking for a finance internship from January 2027.</p>
         <div class="actions" id="hero-actions"></div>
       </div>
-      <div class="arch-wrap">
-        <div class="arch">
-          <svg id="arch-chart" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
-          <img src="assets/portrait.webp" alt="Syed Tanzim Akhter in a grey suit, blue shirt and dark tie" width="600" height="693">
-        </div>
+      <div class="photo-wrap">
+        <figure class="photo">
+          <img src="assets/portrait.webp" alt="Syed Tanzim Akhter in a grey suit with arms crossed, on the IUB campus" width="900" height="900">
+        </figure>
         <p class="status"><i aria-hidden="true"></i>Open to finance internships</p>
       </div>
     </div>
@@ -482,7 +474,6 @@ const SKILLS = [
   { group: "Data and research", c: "#1E5246", items: ["Data collection", "Data entry", "Data cleaning and organisation", "Data analysis", "Survey data handling and reporting", "SQL queries", "Database design", "Academic and online research", "Literature review", "Field research"] },
   { group: "Tools", c: "#6E2F5F", items: ["Microsoft Excel", "Microsoft Word", "Microsoft PowerPoint", "Google Workspace", "SQL", "Cisco Packet Tracer", "Adobe Photoshop", "Adobe Illustrator", "Canva"] },
   { group: "Administration and records", c: "#A3506F", items: ["Records management", "Official documentation", "Admission processing", "Viva scheduling and coordination", "Applicant and student guidance", "Office administration", "Faculty support", "Stakeholder liaison"] },
-  { group: "Design", c: "#7FA899", items: ["Print-ready design", "Layout and typography", "Digital content design", "Visual communication"] },
   { group: "Professional", c: "#4C6359", items: ["Communication", "Interpersonal skills", "Teamwork and collaboration", "Leadership", "Event coordination", "Time management", "Problem solving", "Attention to detail", "Client and student communication"] }
 ];
 
@@ -790,17 +781,6 @@ function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let
   requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.add("drawn")));
 })();
 
-(function archChart() {
-  const svg = $("arch-chart"), W = 400, H = 500, rnd = rng(7), out = [];
-  out.push(`<defs><linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CC9B6" stop-opacity=".28"/><stop offset="1" stop-color="#9CC9B6" stop-opacity="0"/></linearGradient></defs>`);
-  for (let y = 60; y < H; y += 55) out.push(`<line class="g" x1="0" y1="${y}" x2="${W}" y2="${y}"/>`);
-  for (let x = 50; x < W; x += 50) out.push(`<line class="g" x1="${x}" y1="0" x2="${x}" y2="${H}"/>`);
-  const pts = []; let y = 330;
-  for (let i = 0; i <= 24; i++) { pts.push([i * W / 24, y]); y = Math.max(70, y - 9 + (rnd() - 0.45) * 34); }
-  const d = pts.map(([x, y], i) => (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1)).join("");
-  out.push(`<path class="area" d="${d}L${W} ${H}L0 ${H}Z"/><path class="line" d="${d}"/>`);
-  svg.innerHTML = out.join("");
-})();
 </script>
 </body>
 </html>
