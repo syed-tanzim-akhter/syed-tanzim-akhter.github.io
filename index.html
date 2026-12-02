@@ -6,12 +6,15 @@
 <title>Syed Tanzim Akhter | Finance student, IUB</title>
 <meta name="description" content="Portfolio of Syed Tanzim Akhter, BBA student at Independent University, Bangladesh, majoring in finance with a minor in MIS.">
 <meta property="og:title" content="Syed Tanzim Akhter | Finance student, IUB">
-<meta property="og:description" content="Research, reports and projects from a BBA finance student at Independent University, Bangladesh.">
+<meta property="og:description" content="Experience, education, skills and course reports of a BBA finance student at Independent University, Bangladesh.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#ECEFE8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23133A31'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23ECEFE8' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%23ECEFE8' stroke-width='2.5'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://syed-tanzim-akhter.github.io/">
+<meta property="og:image" content="https://syed-tanzim-akhter.github.io/assets/photo.jpg">
+<meta name="theme-color" content="#133A31">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23133A31'/%3E%3Cpath d='M18 44V30M18 30v-4M32 40V22M32 22v-5M46 34V16M46 16v-4' stroke='%23ECEFE8' stroke-width='2.5' stroke-linecap='round'/%3E%3Crect x='14' y='30' width='8' height='10' fill='%23ECEFE8'/%3E%3Crect x='28' y='22' width='8' height='14' fill='%23ECEFE8'/%3E%3Crect x='42' y='16' width='8' height='14' fill='%23ECEFE8'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/portrait.webp" as="image" type="image/webp">
 <style>
 @font-face{font-family:"Archivo";src:url("fonts/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"Source Serif 4";src:url("fonts/source-serif-4.woff2") format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
@@ -19,11 +22,15 @@
 
 :root{
   --paper:#ECEFE8;      /* security-paper green-grey */
-  --wash:#DFE6DC;       /* open rows, image mats */
+  --card:#F5F7F2;       /* raised surfaces */
+  --wash:#DFE6DC;       /* open rows */
   --ink:#133A31;        /* banknote green */
-  --muted:#4C6359;      /* secondary text */
-  --engrave:#7FA899;    /* guilloche linework */
-  --plum:#6E2F5F;       /* links, focus, active filter */
+  --ink-2:#1E5246;      /* lighter ink for depth */
+  --muted:#4C6359;
+  --up:#3C7A6A;         /* rising candles */
+  --down:#A3506F;       /* falling candles */
+  --mint:#9CC9B6;       /* light lines on dark green */
+  --plum:#6E2F5F;       /* links, focus */
   --rule:#C3CFC5;
   --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
@@ -31,54 +38,131 @@
   --gap:clamp(1.25rem,3vw,2.5rem);
 }
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.125rem;line-height:1.62;font-optical-sizing:auto;text-rendering:optimizeLegibility}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--plum);text-decoration-thickness:1px;text-underline-offset:.18em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--plum);outline-offset:3px;border-radius:2px}
+ul{margin:0}
 .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;font-family:var(--sans);z-index:10}
 .skip:focus{left:1rem;top:1rem}
-.wrap{max-width:74rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
 
 /* top bar */
-.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.4rem 0;font-family:var(--sans)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.4rem 0;font-family:var(--sans);position:relative;z-index:2}
 .mark{font-weight:700;font-stretch:125%;letter-spacing:.04em;color:var(--ink);text-decoration:none;font-size:1.05rem}
-.top nav{display:flex;gap:clamp(.9rem,2.5vw,2rem);flex-wrap:wrap}
+.top nav{display:flex;gap:clamp(.8rem,2.2vw,1.8rem);flex-wrap:wrap}
 .top nav a{color:var(--ink);text-decoration:none;font-size:.95rem;font-weight:500}
 .top nav a:hover{color:var(--plum)}
 
 /* hero */
-.hero{position:relative;overflow:hidden;overflow-x:clip;overflow-y:visible;min-height:min(78vh,44rem);display:grid;align-items:center;padding:clamp(2rem,6vh,4rem) 0 clamp(3rem,8vh,5rem);isolation:isolate}
-.rosette{position:absolute;z-index:-1;right:0;top:50%;width:min(46rem,64vw);height:auto;transform:translateY(-50%);overflow:visible}
-.rosette path{fill:none;stroke:var(--engrave);stroke-width:.65}
-.rosette .fine{stroke-width:.42;opacity:.85}
-.hero h1{margin:0;font-family:var(--sans);font-weight:700;font-stretch:125%;font-size:clamp(2.6rem,8.2vw,7.25rem);line-height:.94;letter-spacing:-.01em}
+.hero{position:relative;isolation:isolate;padding:clamp(1rem,3vh,2.5rem) 0 clamp(3rem,7vh,4.5rem)}
+.chart{position:absolute;z-index:-1;inset:0;width:100%;height:100%;
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.1) 0%,rgba(0,0,0,.2) 40%,rgba(0,0,0,.7) 62%,transparent 70%);
+          mask-image:linear-gradient(90deg,rgba(0,0,0,.1) 0%,rgba(0,0,0,.2) 40%,rgba(0,0,0,.7) 62%,transparent 70%)}
+.chart .grid{stroke:var(--rule);stroke-width:1;stroke-dasharray:2 6;vector-effect:non-scaling-stroke}
+.chart .wick{stroke-width:1.4;vector-effect:non-scaling-stroke}
+.chart .up{fill:var(--up);stroke:var(--up)}
+.chart .down{fill:var(--down);stroke:var(--down)}
+.chart .ma{fill:none;stroke:var(--plum);stroke-width:2.2;stroke-linejoin:round;opacity:.85}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(16rem,22rem);gap:clamp(2rem,5vw,5rem);align-items:center;min-height:min(76vh,40rem)}
+.hero h1{margin:0;font-family:var(--sans);font-weight:700;font-stretch:120%;font-size:clamp(2.5rem,6vw,5.4rem);line-height:.95;letter-spacing:-.01em}
 .hero h1 span{display:block}
-.lede{max-width:31rem;text-shadow:0 0 3px var(--paper),0 0 8px var(--paper),0 0 14px var(--paper);margin:clamp(1.4rem,3vh,2rem) 0 0;font-size:clamp(1.15rem,1.6vw,1.32rem);line-height:1.55}
-.lede strong{font-weight:600}
-.actions{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin-top:2rem;font-family:var(--sans)}
+.role{margin:1.1rem 0 0;font-family:var(--sans);font-weight:600;font-size:clamp(1rem,1.4vw,1.15rem);color:var(--up)}
+.lede{max-width:32rem;margin:.9rem 0 0;font-size:clamp(1.1rem,1.45vw,1.27rem);line-height:1.55;text-shadow:0 0 3px var(--paper),0 0 10px var(--paper)}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem 1.4rem;align-items:center;margin-top:1.9rem;font-family:var(--sans)}
 .btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:1rem;padding:.8rem 1.35rem;border-radius:999px}
 .btn:hover{background:var(--plum)}
-.actions .plain{font-weight:500;font-size:1rem}
+.actions .plain{font-weight:500;font-size:1rem;background:var(--paper);padding:0 .15rem}
+
+/* portrait: square photo with a soft shadow */
+.photo-wrap{position:relative;justify-self:end;width:100%;max-width:23rem;padding-bottom:1.4rem}
+.photo{margin:0;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--wash);box-shadow:0 0 0 1px rgba(19,58,49,.12),0 30px 60px -28px rgba(19,58,49,.6)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.status{position:absolute;z-index:3;left:50%;bottom:0;margin:0;transform:translateX(-50%);display:flex;align-items:center;gap:.55rem;white-space:nowrap;background:var(--card);color:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:.5rem 1rem;font-family:var(--sans);font-size:.88rem;font-weight:600;box-shadow:0 8px 20px -12px rgba(19,58,49,.6)}
+.status i{width:.55rem;height:.55rem;border-radius:50%;background:#2FA36B;box-shadow:0 0 0 3px rgba(47,163,107,.22)}
+
+/* figures band */
+.figures{background:var(--ink);color:var(--paper)}
+.figures ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.figures li{padding:1.7rem 1.5rem;border-left:1px solid rgba(236,239,232,.14);font-family:var(--sans)}
+.figures li:first-child{border-left:0;padding-left:0}
+.figures b{display:flex;align-items:baseline;gap:.4rem;font-weight:700;font-stretch:115%;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1;font-variant-numeric:tabular-nums}
+.figures b small{font-size:.9rem;font-weight:500;font-stretch:100%;color:var(--mint)}
+.figures b::after{content:"";width:0;height:0;border-left:.32rem solid transparent;border-right:.32rem solid transparent;border-bottom:.5rem solid #57C08E;align-self:center}
+.figures span{display:block;margin-top:.5rem;font-size:.92rem;line-height:1.4;color:rgba(236,239,232,.8);max-width:16rem}
 
 /* sections */
-.band{display:grid;grid-template-columns:var(--meta-col) minmax(0,1fr);gap:var(--gap);padding:clamp(3rem,7vw,5.5rem) 0;border-top:1px solid var(--rule)}
-.band > h2{margin:0;font-family:var(--sans);font-weight:650;font-stretch:112%;font-size:1.3rem;line-height:1.25;position:sticky;top:1.5rem;align-self:start}
-.band > div{max-width:46rem}
+.band{display:grid;grid-template-columns:var(--meta-col) minmax(0,1fr);gap:var(--gap);padding:clamp(3.25rem,7vw,5.5rem) 0;border-top:1px solid var(--rule)}
+.band:first-child{border-top:0}
+.band > h2{margin:0;font-family:var(--sans);font-weight:650;font-stretch:112%;font-size:1.35rem;line-height:1.25;position:sticky;top:1.5rem;align-self:start}
+.band > div{max-width:48rem;min-width:0}
+.band > div.wide{max-width:none}
 .intro{margin:0 0 2rem;color:var(--muted)}
+.sub{margin:3rem 0 1rem;font-family:var(--sans);font-weight:650;font-size:1.05rem;color:var(--up)}
 
-/* featured work */
-.feature{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1.5rem;padding:0 0 2.75rem}
-.feature + .feature{padding-top:2.75rem;border-top:1px solid var(--rule)}
-.feature .meta{font-family:var(--sans);font-size:.92rem;line-height:1.45;color:var(--muted)}
-.feature .meta b{display:block;color:var(--ink);font-weight:650;font-size:1rem}
-.feature h3{margin:0 0 .6rem;font-family:var(--sans);font-weight:600;font-stretch:100%;font-size:clamp(1.3rem,2.2vw,1.6rem);line-height:1.2;letter-spacing:-.005em}
-.feature p{margin:0 0 .6rem}
-.part{color:var(--muted);font-style:italic}
-.links{font-family:var(--sans);font-size:.98rem;margin-top:.4rem}
+/* experience */
+.job{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:1.5rem;padding:1.6rem 0}
+.job:first-child{padding-top:0}
+.job + .job{border-top:1px solid var(--rule)}
+.job .when{font-family:var(--sans);font-size:.92rem;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:.2rem}
+.job h3{margin:0;font-family:var(--sans);font-weight:600;font-size:1.18rem;line-height:1.3}
+.job .org{margin:.1rem 0 .6rem;color:var(--muted)}
+.job ul{padding-left:1.15rem}
+.job li{margin:.3rem 0;padding-left:.2rem}
+.job li::marker{color:var(--up)}
+.steps{margin:.9rem 0 0;padding:0 !important;list-style:none;font-family:var(--sans);font-size:.93rem;background:var(--card);border:1px solid var(--rule);border-radius:8px}
+.steps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;margin:0;padding:.5rem .85rem}
+.steps li + li{border-top:1px solid var(--rule)}
+.steps li span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.mini article{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:1.1rem 1.2rem}
+.mini h4{margin:0;font-family:var(--sans);font-weight:600;font-size:1.02rem;line-height:1.3}
+.mini .meta{margin:.25rem 0 .5rem;font-family:var(--sans);font-size:.86rem;color:var(--muted)}
+.mini p{margin:0;font-size:1rem;line-height:1.5}
 
-/* archive */
+/* education ladder: each qualification is a rising bar */
+.ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.5vw,2rem);align-items:end;border-bottom:2px solid var(--ink)}
+.ladder li{display:flex;flex-direction:column;justify-content:flex-end}
+.ladder .bar{height:calc(var(--h) * 1rem);background:var(--up);border-radius:8px 8px 0 0;display:flex;align-items:flex-start;padding:.75rem .9rem;color:#fff;font-family:var(--sans);font-weight:700;font-stretch:115%;font-size:clamp(1.15rem,2vw,1.5rem);font-variant-numeric:tabular-nums}
+.ladder li:nth-child(2) .bar{background:var(--ink-2)}
+.ladder li:nth-child(3) .bar{background:var(--ink)}
+.ladder li .bar.expected{background:repeating-linear-gradient(135deg,var(--ink) 0 10px,#1B4A3F 10px 20px)}
+.ladder-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.5vw,2rem);margin-top:1rem}
+.ladder-info h3{margin:0;font-family:var(--sans);font-weight:600;font-size:1.05rem;line-height:1.3}
+.ladder-info p{margin:.25rem 0 0;font-size:1rem;line-height:1.45}
+.ladder-info .gpa{font-family:var(--sans);font-weight:600;font-size:.95rem;color:var(--up);margin-top:.45rem}
+.honours{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.honours li{display:flex;gap:.7rem;align-items:baseline;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:.65rem .9rem;font-family:var(--sans);font-size:.95rem}
+.honours li b{font-weight:600}
+.honours li span{color:var(--muted);margin-left:auto;white-space:nowrap}
+
+/* skills */
+.skillgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 2.5rem}
+.skillgrid h3{margin:0 0 .7rem;font-family:var(--sans);font-weight:650;font-size:1rem;display:flex;align-items:center;gap:.5rem}
+.skillgrid h3::before{content:"";width:.7rem;height:.7rem;border-radius:2px;background:var(--c,var(--up))}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+.chips li{background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:.32rem .8rem;font-family:var(--sans);font-size:.9rem;line-height:1.3}
+
+/* courses */
+.terms{display:grid;gap:1.75rem}
+.term h3{margin:0 0 .4rem;font-family:var(--sans);font-weight:650;font-size:1rem}
+.term ul{padding:0;list-style:none;columns:2 18rem;column-gap:2rem}
+.term li{break-inside:avoid;display:grid;grid-template-columns:4.75rem minmax(0,1fr);gap:.5rem;padding:.2rem 0;font-size:1rem;line-height:1.4}
+.term li b{font-family:var(--sans);font-weight:600;font-size:.92rem;padding-top:.1rem}
+
+/* report works */
+.reports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.report{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:1.35rem 1.4rem 1.4rem;position:relative;overflow:hidden}
+.report::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--up)}
+.report.lead{grid-column:1 / -1}
+.report .course{margin:0;display:flex;gap:.6rem;align-items:baseline;font-family:var(--sans);font-size:.88rem;color:var(--muted)}
+.report .course b{background:var(--ink);color:var(--paper);font-weight:600;border-radius:5px;padding:.12rem .45rem;font-size:.82rem;letter-spacing:.02em}
+.report h3{margin:.75rem 0 .5rem;font-family:var(--sans);font-weight:600;font-size:clamp(1.15rem,1.8vw,1.35rem);line-height:1.25}
+.report.lead h3{font-size:clamp(1.3rem,2.2vw,1.65rem)}
+.report p{margin:0;font-size:1.02rem;line-height:1.55}
 .controls{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center;margin-bottom:1.25rem;font-family:var(--sans)}
 .filters{display:flex;flex-wrap:wrap;gap:.5rem}
 .filters button{font:inherit;font-size:.92rem;font-weight:500;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:999px;padding:.4rem .85rem;cursor:pointer}
@@ -90,168 +174,194 @@ a:hover{text-decoration-thickness:2px}
 .count{font-family:var(--sans);font-size:.9rem;color:var(--muted);margin:0 0 .5rem}
 .rows{border-top:1px solid var(--ink)}
 .row{border-bottom:1px solid var(--rule)}
-.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:7rem 5.5rem minmax(0,1fr) 9.5rem;gap:1rem;align-items:baseline;padding:.85rem .5rem;font-family:var(--sans);font-size:.95rem}
+.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:5.5rem minmax(0,15rem) minmax(0,1fr);gap:1rem;align-items:baseline;padding:.85rem .5rem;font-family:var(--sans);font-size:.95rem}
 .row summary::-webkit-details-marker{display:none}
-.row summary:hover{background:var(--wash)}
-.row[open] summary{background:var(--wash)}
+.row summary:hover,.row[open] summary{background:var(--wash)}
+.row .crs{font-weight:650}
+.row .cname{color:var(--muted)}
 .row .t{font-weight:600;font-size:1rem;line-height:1.35}
-.row .sem,.row .typ{color:var(--muted);font-variant-numeric:tabular-nums}
-.row .crs{font-weight:600}
-.row .typ{text-align:right}
-.row .body{padding:.25rem .5rem 1.25rem calc(12.5rem + 2.5rem);background:var(--wash)}
-.row .body p{margin:0 0 .5rem;font-size:1.02rem}
+.row .body{padding:.25rem .5rem 1.25rem calc(5.5rem + 1rem + .5rem);background:var(--wash)}
+.row .body p{margin:0;font-size:1.02rem}
 .empty{padding:1.25rem .5rem;color:var(--muted);font-family:var(--sans)}
 
-/* courses */
-.terms{display:grid;gap:1.75rem}
-.term h3{margin:0 0 .4rem;font-family:var(--sans);font-weight:650;font-size:1rem}
-.term ul{margin:0;padding:0;list-style:none;columns:2 18rem;column-gap:2rem}
-.term li{break-inside:avoid;display:grid;grid-template-columns:4.75rem minmax(0,1fr);gap:.5rem;padding:.2rem 0;font-size:1rem;line-height:1.4}
-.term li b{font-family:var(--sans);font-weight:600;font-size:.92rem;padding-top:.1rem}
-
-/* websites */
+/* websites (shown only when the list has entries) */
 .site{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.75rem;align-items:start}
 .site figure{margin:0;background:var(--wash);padding:.6rem;border-radius:10px}
 .site img{border-radius:5px;aspect-ratio:16/10;object-fit:cover;object-position:top}
 .site h3{margin:0 0 .5rem;font-family:var(--sans);font-weight:600;font-size:1.4rem}
 .site p{margin:0 0 .75rem}
-.site .links a{margin-right:1.25rem}
-
-/* experience */
-.job{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:1.5rem;padding:1.4rem 0}
-.job + .job{border-top:1px solid var(--rule)}
-.job .when{font-family:var(--sans);font-size:.92rem;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:.2rem}
-.job h3{margin:0;font-family:var(--sans);font-weight:600;font-size:1.15rem;line-height:1.3}
-.job .org{margin:0 0 .35rem;color:var(--muted)}
-.job p{margin:.35rem 0 0}
-.steps{margin:.6rem 0 0;padding:0;list-style:none;font-family:var(--sans);font-size:.95rem}
-.steps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;padding:.3rem 0;border-top:1px dotted var(--rule)}
-.steps li span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
-.also{margin-top:2rem}
-.also h3{font-family:var(--sans);font-weight:650;font-size:1rem;margin:0 0 .5rem}
-.also ul{margin:0;padding-left:1.1rem}
-
-/* education + skills */
-.edu h3{margin:0;font-family:var(--sans);font-weight:600;font-size:1.15rem}
-.edu p{margin:.3rem 0 0}
-.skills{margin-top:2.5rem;display:grid;gap:1.1rem}
-.skills div{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:1.5rem}
-.skills dt{font-family:var(--sans);font-weight:600;font-size:.98rem}
-.skills dd{margin:0}
 
 /* contact */
-.contact{padding:clamp(3.5rem,8vw,6rem) 0 3rem;border-top:1px solid var(--ink)}
-.contact h2{margin:0;font-family:var(--sans);font-weight:700;font-stretch:125%;font-size:clamp(2rem,5vw,3.5rem);line-height:1}
-.contact p{max-width:34rem;margin:1.25rem 0 0}
-.contact .actions{margin-top:1.75rem}
-.fine-print{margin-top:4rem;font-family:var(--sans);font-size:.85rem;color:var(--muted)}
+.contact{background:var(--ink);color:var(--paper);margin-top:2rem}
+.contact .wrap{padding-top:clamp(3.5rem,8vw,5.5rem);padding-bottom:2.5rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:end}
+.contact h2{margin:0;font-family:var(--sans);font-weight:700;font-stretch:125%;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1}
+.contact p{max-width:30rem;margin:1.1rem 0 0;color:rgba(236,239,232,.85)}
+.contact a{color:#fff}
+.reach{margin:0;display:grid;gap:.85rem}
+.reach div{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:1rem;align-items:baseline;padding-bottom:.85rem;border-bottom:1px solid rgba(236,239,232,.16)}
+.reach dt{font-family:var(--sans);font-weight:600;font-size:.9rem;color:var(--mint)}
+.reach dd{margin:0;font-size:1.1rem;overflow-wrap:anywhere}
+.fine-print{grid-column:1 / -1;margin:1.5rem 0 0;font-family:var(--sans);font-size:.85rem;color:rgba(236,239,232,.6)}
 
-/* motion: one orchestrated reveal, the rosette drawing itself on load */
-.js .rosette path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
-.js .rosette.drawn path{stroke-dashoffset:0;transition:stroke-dashoffset 2.2s cubic-bezier(.33,0,.15,1) var(--delay)}
+/* motion: one orchestrated reveal, the hero chart printing left to right on load */
+.js .chart .candle{opacity:0}
+.js .chart.drawn .candle{opacity:1;transition:opacity .35s ease var(--d)}
+.js .chart .ma{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.js .chart.drawn .ma{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.33,0,.15,1) .9s}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .js .rosette path{stroke-dasharray:none;stroke-dashoffset:0;transition:none}
+  .js .chart .candle{opacity:1;transition:none}
+  .js .chart .ma{stroke-dasharray:none;stroke-dashoffset:0;transition:none}
 }
 
-/* small screens */
+/* tablets */
+@media (max-width:960px){
+  .figures ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .figures li{padding:1.2rem 1rem}
+  .figures li:nth-child(odd){border-left:0;padding-left:0}
+}
 @media (max-width:860px){
   .band{grid-template-columns:1fr;gap:1.5rem}
-  .band > h2{position:static;font-size:1.25rem}
-  .rosette{width:92vw;right:-30vw;top:42%;opacity:.75}
+  .band > h2{position:static;font-size:1.3rem}
+  .hero-grid{grid-template-columns:1fr;min-height:0;gap:2rem}
+  .photo-wrap{justify-self:center;max-width:17rem;order:-1}
+  .chart{display:none}
+  .reports,.mini,.skillgrid,.honours{grid-template-columns:1fr}
+  .contact .wrap{grid-template-columns:1fr}
   .site{grid-template-columns:1fr}
-  .row summary{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t t" "c s";gap:.15rem 1rem}
-  .row .t{grid-area:t}.row .crs{grid-area:c;font-weight:500;color:var(--muted)}.row .sem{grid-area:s;text-align:right}.row .typ{display:none}
+  .row summary{grid-template-columns:minmax(0,1fr);gap:.15rem}
+  .row .crs::after{content:" " attr(data-name);font-weight:400;color:var(--muted)}
+  .row .cname{display:none}
   .row .body{padding:.25rem .5rem 1.25rem}
 }
-@media (max-width:560px){
+@media (max-width:620px){
   .top{flex-direction:column;align-items:flex-start;gap:.6rem}
-  .feature,.job,.skills div{grid-template-columns:1fr;gap:.4rem}
-  .hero{min-height:0;padding-top:2.5rem}
-  .rosette{width:112vw;right:-60vw;top:52%;opacity:.55}
+  .figures ul{grid-template-columns:1fr}
+  .figures li{border-left:0;padding-left:0;padding-top:1rem;padding-bottom:1rem}
+  .figures li + li{border-top:1px solid rgba(236,239,232,.14)}
+  .job,.reach div{grid-template-columns:1fr;gap:.3rem}
+  .ladder,.ladder-info{gap:.6rem}
+  .ladder .bar{padding:.55rem .6rem;font-size:1rem}
+  .ladder-info h3{font-size:.95rem}
+  .ladder-info p{font-size:.92rem}
 }
 @media print{
-  .rosette,.top nav,.controls{display:none}
+  .chart,.top nav,.controls{display:none}
   .row .body{display:block}
   body{background:#fff}
 }
 </style>
 </head>
 <body>
-<a class="skip" href="#work">Skip to my work</a>
+<a class="skip" href="#experience">Skip to my experience</a>
 <div class="wrap">
   <header class="top">
     <a class="mark" href="#top" aria-label="Syed Tanzim Akhter, back to top">STA</a>
     <nav aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#websites">Websites</a>
       <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#courses">Courses</a>
+      <a href="#reports">Report works</a>
+      <a href="#websites" id="nav-websites">Websites</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
-  <main id="top">
-    <section class="hero" aria-labelledby="name">
-      <svg class="rosette" id="rosette" viewBox="0 0 500 500" aria-hidden="true" focusable="false"></svg>
+  <section class="hero" id="top" aria-labelledby="name">
+    <svg class="chart" id="chart" viewBox="0 0 1200 600" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false"></svg>
+    <div class="hero-grid">
       <div>
         <h1 id="name"><span>Syed Tanzim</span> <span>Akhter</span></h1>
-        <p class="lede">BBA student at <strong>Independent University, Bangladesh</strong>, majoring in finance with a minor in MIS. My coursework finishes in December 2026, and I'm looking for a finance internship to start in January 2027.</p>
+        <p class="role">BBA, Finance and Management Information Systems</p>
+        <p class="lede">Final-year student at Independent University, Bangladesh, turning financial data into decision-ready analysis. My coursework finishes in December 2026, and I'm looking for a finance internship from January 2027.</p>
         <div class="actions" id="hero-actions"></div>
       </div>
-    </section>
-
-    <section class="band" id="work" aria-labelledby="work-h">
-      <h2 id="work-h">Selected work</h2>
-      <div id="featured"></div>
-    </section>
-
-    <section class="band" id="archive" aria-labelledby="archive-h">
-      <h2 id="archive-h">All coursework</h2>
-      <div>
-        <p class="intro">Papers, reports and presentations from my BBA, newest first. Open any entry to read what it covers and which part I did.</p>
-        <div class="controls">
-          <div class="filters" id="filters" role="group" aria-label="Filter by subject"></div>
-          <input class="search" id="search" type="search" placeholder="Search by course or topic" aria-label="Search coursework">
-        </div>
-        <p class="count" id="count" aria-live="polite"></p>
-        <div class="rows" id="rows"></div>
+      <div class="photo-wrap">
+        <figure class="photo">
+          <img src="assets/portrait.webp" alt="Syed Tanzim Akhter in a grey suit with arms crossed, on the IUB campus" width="900" height="900">
+        </figure>
+        <p class="status"><i aria-hidden="true"></i>Open to finance internships</p>
       </div>
-    </section>
-
-    <section class="band" id="courses" aria-labelledby="courses-h" hidden>
-      <h2 id="courses-h">Courses I've taken</h2>
-      <div class="terms" id="terms"></div>
-    </section>
-
-    <section class="band" id="websites" aria-labelledby="websites-h">
-      <h2 id="websites-h">Websites I've built</h2>
-      <div id="sites"></div>
-    </section>
-
-    <section class="band" id="experience" aria-labelledby="experience-h">
-      <h2 id="experience-h">Experience</h2>
-      <div>
-        <div id="jobs"></div>
-        <div class="also" id="also"></div>
-      </div>
-    </section>
-
-    <section class="band" id="education" aria-labelledby="education-h">
-      <h2 id="education-h">Education and skills</h2>
-      <div>
-        <div class="edu" id="edu"></div>
-        <dl class="skills" id="skills"></dl>
-      </div>
-    </section>
-  </main>
-
-  <footer class="contact" id="contact">
-    <h2>Let's talk</h2>
-    <p>If you're hiring finance interns, or want to see any of the papers above in full, get in touch.</p>
-    <div class="actions" id="contact-actions"></div>
-    <p class="fine-print">Updated December 2026. Built with HTML, CSS and JavaScript and hosted on GitHub Pages.</p>
-  </footer>
+    </div>
+  </section>
 </div>
+
+<section class="figures" aria-label="Key figures">
+  <div class="wrap"><ul id="figures"></ul></div>
+</section>
+
+<main class="wrap">
+  <section class="band" id="experience" aria-labelledby="experience-h">
+    <h2 id="experience-h">Experience</h2>
+    <div>
+      <div id="jobs"></div>
+      <h3 class="sub">Case competitions</h3>
+      <div class="mini" id="competitions"></div>
+      <h3 class="sub">Volunteering</h3>
+      <div class="mini" id="volunteering"></div>
+    </div>
+  </section>
+
+  <section class="band" id="education" aria-labelledby="education-h">
+    <h2 id="education-h">Education</h2>
+    <div class="wide">
+      <ol class="ladder" id="ladder" aria-label="Education timeline"></ol>
+      <div class="ladder-info" id="ladder-info"></div>
+      <h3 class="sub">Honours</h3>
+      <ul class="honours" id="honours"></ul>
+      <h3 class="sub">Certification</h3>
+      <div class="mini" id="certs"></div>
+    </div>
+  </section>
+
+  <section class="band" id="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills</h2>
+    <div class="wide"><div class="skillgrid" id="skillgrid"></div></div>
+  </section>
+
+  <section class="band" id="courses" aria-labelledby="courses-h" hidden>
+    <h2 id="courses-h">Courses I've taken</h2>
+    <div>
+      <p class="intro" id="courses-intro"></p>
+      <div class="terms" id="terms"></div>
+    </div>
+  </section>
+
+  <section class="band" id="reports" aria-labelledby="reports-h">
+    <h2 id="reports-h">Report works</h2>
+    <div class="wide"><div class="reports" id="featured"></div></div>
+  </section>
+
+  <section class="band" id="archive" aria-labelledby="archive-h">
+    <h2 id="archive-h">All report works</h2>
+    <div>
+      <p class="intro">Every course report I've written. Open any one to see what it covers.</p>
+      <div class="controls">
+        <div class="filters" id="filters" role="group" aria-label="Filter by subject"></div>
+        <input class="search" id="search" type="search" placeholder="Search by course or topic" aria-label="Search report works">
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="rows" id="rows"></div>
+    </div>
+  </section>
+
+  <section class="band" id="websites" aria-labelledby="websites-h" hidden>
+    <h2 id="websites-h">Websites I've built</h2>
+    <div id="sites"></div>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's talk</h2>
+      <p>If you're hiring finance interns, or want to read any of my reports in full, I'd be glad to hear from you.</p>
+    </div>
+    <dl class="reach" id="reach"></dl>
+    <p class="fine-print">Updated December 2026.</p>
+  </div>
+</footer>
 
 <script>
 /* =====================================================================
@@ -260,229 +370,422 @@ a:hover{text-decoration-thickness:2px}
    ===================================================================== */
 
 const PROFILE = {
-  email: "",                 // e.g. "tanzim@example.com"
-  linkedin: "",              // e.g. "https://www.linkedin.com/in/your-name"
-  github: "https://github.com/NoobOggy",
+  email: "22tanzim@gmail.com",
+  phone: "+880 1637-497384",
+  linkedin: "https://www.linkedin.com/in/syedtanzim/",
+  github: "https://github.com/syed-tanzim-akhter",
   cv: ""                     // e.g. "cv.pdf" once you upload your CV to the repo
 };
 
-/* Subjects used by the filter buttons. */
-const AREAS = {
-  finance: "Finance and banking",
-  strategy: "Strategy and marketing",
-  mis: "MIS and technology",
-  other: "Other"
-};
-
-/* One entry per paper, report or presentation.
-   semester: "Spring 2025" / "Summer 2025" / "Autumn 2025"
-   featured: give a number (1, 2, 3...) to show it under Selected work, in that order
-   mine: the part you did, for group work
-   pdf: path to the file in this repo, e.g. "papers/ceramic-capital-structure.pdf" */
-const PAPERS = [
-  {
-    title: "What drives debt in Bangladesh's listed ceramic companies",
-    course: "BUS485", semester: "Autumn 2026", type: "Research report", area: "finance",
-    group: "Group of 6",
-    summary: "A regression study of capital structure, with total debt as the dependent variable and six explanatory variables taken from a published base paper. It uses yearly data for 2021 to 2025 from five ceramic companies listed on the Dhaka Stock Exchange: Shinepukur, Fu-Wang, Monno, RAK Ceramics and Standard Ceramic.",
-    mine: "Findings and discussion of the regression results.",
-    featured: 1, pdf: ""
-  },
-  {
-    title: "Islami Bank Bangladesh PLC: a financial review",
-    course: "FIN402", semester: "Autumn 2026", type: "Report and presentation", area: "finance",
-    group: "Group project",
-    summary: "A review of Islami Bank Bangladesh PLC for Islamic Banking and Finance, built on a dataset the group compiled in Excel from the bank's published figures.",
-    mine: "Provisioning shortfall and borrower concentration.",
-    featured: 2, pdf: ""
-  },
-  {
-    title: "An overview of the mutual fund industry of Bangladesh",
-    course: "FIN405", semester: "Autumn 2026", type: "Term paper", area: "finance",
-    group: "Group of 3",
-    summary: "A term paper for Management of Financial Institutions describing how Bangladesh's mutual fund industry is organised and how it developed.",
-    mine: "In the presentation: the introduction and the industry's evolution.",
-    featured: 3, pdf: ""
-  },
-  {
-    title: "Bangladesh's smartphone industry through Porter's Five Forces",
-    course: "MGT490", semester: "Autumn 2026", type: "Report", area: "strategy",
-    group: "Group project",
-    summary: "An industry competitiveness analysis for Strategic Management, rating the smartphone market in Bangladesh on each of Porter's five forces.",
-    mine: "",
-    featured: 4, pdf: ""
-  },
-  {
-    title: "Square Toiletries (Meril) and NIVEA: a strategic comparison",
-    course: "MGT490", semester: "Autumn 2026", type: "Presentation", area: "strategy",
-    group: "Group of 6",
-    summary: "A comparison of a local and a global player in Bangladesh's personal-care market, Square Toiletries' Meril brand and Beiersdorf's NIVEA.",
-    mine: "", pdf: ""
-  },
-  {
-    title: "Meril Petroleum Jelly: product competitive analysis",
-    course: "", semester: "Autumn 2026", type: "Presentation", area: "strategy",
-    group: "Group of 6",
-    summary: "How Meril Petroleum Jelly competes with rival brands, ending with a SWOT analysis and recommendations.",
-    mine: "The way forward: the SWOT analysis and recommendations.", pdf: ""
-  },
-  {
-    title: "Designing a small office network",
-    course: "MIS430", semester: "Autumn 2026", type: "Report", area: "mis",
-    group: "Group project",
-    summary: "A network built and tested in Cisco Packet Tracer, with an analysis of Windows networking commands, for Data Communication and Networking.",
-    mine: "", pdf: ""
-  },
-  {
-    title: "How two-factor authentication improves security",
-    course: "MIS430", semester: "Autumn 2026", type: "Presentation", area: "mis",
-    group: "Solo",
-    summary: "A five-minute talk on what two-factor authentication adds to a password and the attacks it stops.",
-    mine: "", pdf: ""
-  },
-  {
-    title: "Bangladesh Bank and the policy rate",
-    course: "", semester: "Summer 2026", type: "Presentation", area: "finance",
-    group: "Group of 5",
-    summary: "What the policy (repo) rate is, the aims of monetary policy in Bangladesh, how Bangladesh Bank moves the rate under different inflation scenarios, and how that feeds through to consumption and investment.",
-    mine: "", pdf: ""
-  }
-];
-
-/* Courses taken. One line per course: ["CODE", "Course name"].
-   They are grouped by subject automatically from the code's letters (FIN, ACN, MGT...). */
-const COURSES = [
-  ["FIN402", "Islamic Banking and Finance"],
-  ["FIN405", "Management of Financial Institutions"],
-  ["MGT490", "Strategic Management"],
-  ["MIS430", "Data Communication and Networking"]
-];
-
-/* Subject names for course-code prefixes. Codes with an unlisted prefix go under "Other courses". */
-const SUBJECTS = [
-  ["Finance", ["FIN", "BNK"]],
-  ["Accounting", ["ACN", "ACC", "ACT"]],
-  ["Management and HR", ["MGT", "HRM", "BUS", "INB", "SCM"]],
-  ["Marketing", ["MKT"]],
-  ["MIS and technology", ["MIS", "CSE", "CSC", "CIS"]],
-  ["Economics", ["ECN", "ECO"]],
-  ["Mathematics and statistics", ["MAT", "STA", "BST", "QTM"]],
-  ["Language and communication", ["ENG", "BAN", "COM"]]
-];
-
-const WEBSITES = [
-  {
-    name: "CactoVilla",
-    year: "2025",
-    image: "assets/cactovilla.jpg",
-    alt: "CactoVilla home page: a dark green storefront with a potted succulent and the headline Bring home a little desert with CactoVilla.",
-    summary: "An online storefront for a small cactus and succulent shop in Rangpur. Visitors browse the plants, add them to a cart and place the order through Facebook Messenger.",
-    stack: "HTML, CSS and JavaScript, hosted on GitHub Pages.",
-    live: "https://nooboggy.github.io/cactovilla/",
-    code: "https://github.com/NoobOggy/cactovilla"
-  }
+/* Key figures in the dark strip under the hero.
+   "{office-months}" counts the months since you started at IUB Public Health (Apr 2025). */
+const FIGURES = [
+  ["3.77", "/ 4.00", "CGPA at IUB"],
+  ["4×", "", "Dean's and Vice Chancellor's honour lists"],
+  ["2", "", "executive roles: DBM and Finance at IHRS, Event Management at Hult Prize at IUB"],
+  ["{office-months}", "months", "working in a university office alongside full-time study"]
 ];
 
 const JOBS = [
   {
-    role: "Student on Duty", org: "Department of Public Health, Independent University, Bangladesh",
-    when: "Apr 2025 – now", note: ""
+    role: "Student on Duty (SOD)", org: "Department of Public Health, Independent University, Bangladesh",
+    when: "Apr 2025 – now",
+    points: [
+      "Completed full data entry for 587 students, recording every detail from their files accurately and keeping the department's student records complete.",
+      "Handle academic, administrative and departmental tasks for faculty members, keeping day-to-day department work on track.",
+      "Manage student information, departmental records and official documentation, keeping every file accurate and up to date.",
+      "Guide prospective students and applicants through program information and admission procedures as a front-line contact for the department.",
+      "Schedule and coordinate applicant vivas, playing a direct role in the department's admission selection process.",
+      "Manage admission-related paperwork, making sure it is accurate, complete and well organised.",
+      "Take an active part in organising departmental events, seminars and student activities.",
+      "Act as the key link between faculty, students, applicants and administrative staff to keep the department running smoothly."
+    ]
   },
   {
     role: "DBM and Finance Executive", org: "Independent HR Society (IHRS), IUB",
     when: "Nov 2024 – now",
-    note: "Plan budgets for the club and record its transactions, and keep the club's internal records up to date.",
+    points: [
+      "Drive the society's finance and organisational operations as DBM and Finance Executive.",
+      "Track expenses, prepare event budgets and handle sponsorship funds for society activities and events.",
+      "Keep the member database and the club's internal records clean and up to date.",
+      "Play a key role in planning and running events, programs and student activities.",
+      "Lead member recruitment, engagement and team coordination.",
+      "Co-organise certification programs, orientations and team-building sessions on HR, organisational behaviour and HRIS."
+    ],
     steps: [["DBM and Finance Executive", "Apr 2026 – now"], ["Knight", "Jun 2025 – Mar 2026"], ["Team Member", "Nov 2024 – May 2025"]]
   },
   {
     role: "Event Management Executive", org: "Hult Prize at IUB",
-    when: "2025 – 2026", note: ""
+    when: "2025 – 2026",
+    points: [
+      "Planned and coordinated Hult Prize at IUB events, managing schedules, venues and event-day logistics.",
+      "Worked with the organising team to run sessions and competition rounds for student teams pitching social ventures."
+    ]
   },
   {
-    role: "Graphic Design Intern", org: "Inspired IT, Rangpur",
-    when: "May – Aug 2022", note: "Designed T-shirts."
+    role: "Graphic Design Intern (T-shirt designer)", org: "Inspired IT, Rangpur",
+    when: "May – Jul 2022",
+    points: [
+      "Designed creative, market-oriented T-shirt graphics tailored to client requirements and current trends.",
+      "Produced print-ready designs in Adobe Photoshop and Illustrator, applying layout, typography and visual design principles.",
+      "Took client projects from concept through revisions to final delivery, on deadline.",
+      "Worked in a design team to coordinate projects and deliver consistent, high-quality visual work for clients."
+    ]
   }
 ];
 
-const ALSO = [
-  "Competed in two business case competitions.",
-  "Volunteered on the reception team at IUB's 26th Convocation."
+const COMPETITIONS = [
+  { name: "Vitalizers 3.0, National Business Case Competition", meta: "Participant, BRAC University Business and Economics Forum, Dec 2025",
+    text: "Analysed real-world business challenges and developed strategic solutions as part of a competing team." },
+  { name: "Advent HR 4.0, HR Case Competition", meta: "Participant, BUP Human Resource and Leadership Club, Jul 2025",
+    text: "Competed against 216 teams from more than 30 universities, solving real-world human resource scenarios." }
 ];
 
-const EDUCATION = {
-  degree: "Bachelor of Business Administration",
-  school: "Independent University, Bangladesh",
-  detail: "Major in finance, minor in management information systems. 2023 – 2026, with coursework ending in December 2026."
+const VOLUNTEERING = [
+  { name: "26th Convocation, IUB", meta: "Reception team",
+    text: "Welcomed and guided guests and coordinated event-day logistics for the university's convocation ceremony." },
+  { name: "IUB E-Sports Club", meta: "Volunteer",
+    text: "Helped organise club activities and coordinate university events." },
+  { name: "CPSCR United", meta: "Volunteer",
+    text: "Planned and carried out organisational and volunteer initiatives with the team." }
+];
+
+/* Education, oldest first. h sets the bar height; expected: true hatches the bar. */
+const EDUCATION = [
+  { year: "2019", h: 5, title: "SSC, Science", school: "Cantonment Public School and College, Rangpur", score: "GPA 4.50 / 5.00" },
+  { year: "2021", h: 8, title: "HSC, Science", school: "Cantonment Public School and College, Rangpur", score: "GPA 5.00 / 5.00" },
+  { year: "2023 – 27", h: 11.5, expected: true, title: "BBA, Finance major, MIS minor", school: "Independent University, Bangladesh, ACBSP-accredited program", score: "CGPA 3.77 / 4.00 (109 of 124 credits)" }
+];
+
+const HONOURS = [
+  ["Vice Chancellor's List", "Autumn 2024"],
+  ["Dean's List", "Autumn 2024"],
+  ["Vice Chancellor's Honor List", "Summer 2024"],
+  ["Dean's Honor List", "Spring 2024"]
+];
+
+const CERTS = [
+  { name: "Professional Training in Graphic Design", meta: "Inspired IT, Rangpur, Mar – Sep 2019",
+    text: "Completed a six-month professional training program in graphic design." }
+];
+
+/* Skills by group. c is the colour of the group's marker. */
+const SKILLS = [
+  { group: "Finance", c: "#3C7A6A", items: ["Financial statement analysis", "Ratio analysis", "Capital budgeting", "WACC calculation", "Bank performance analysis", "Budgeting", "Expense tracking", "Sponsorship fund handling", "Regression analysis"] },
+  { group: "Data and research", c: "#1E5246", items: ["Data collection", "Data entry", "Data cleaning and organisation", "Data analysis", "Survey data handling and reporting", "SQL queries", "Database design", "Academic and online research", "Literature review", "Field research"] },
+  { group: "Tools", c: "#6E2F5F", items: ["Microsoft Excel", "Microsoft Word", "Microsoft PowerPoint", "Google Workspace", "SQL", "Cisco Packet Tracer", "Adobe Photoshop", "Adobe Illustrator", "Canva"] },
+  { group: "Administration and records", c: "#A3506F", items: ["Records management", "Official documentation", "Admission processing", "Viva scheduling and coordination", "Applicant and student guidance", "Office administration", "Faculty support", "Stakeholder liaison"] },
+  { group: "Professional", c: "#4C6359", items: ["Communication", "Interpersonal skills", "Teamwork and collaboration", "Leadership", "Event coordination", "Time management", "Problem solving", "Attention to detail", "Client and student communication"] }
+];
+
+/* Courses taken. One line per course: ["CODE", "Course name"].
+   They are grouped by subject automatically from the code's letters (FIN, ACN, MGT...).
+   To put a course in a different group, add the group name as a third item. */
+const COURSES = [
+  ["FIN201", "Introduction to Finance"],
+  ["FIN303", "Corporate Finance"],
+  ["FIN304", "Data Analytics"],
+  ["FIN401", "Banking and Finance"],
+  ["FIN402", "Islamic Banking and Finance"],
+  ["FIN405", "Management of Financial Institutions"],
+  ["FIN460", "Investment Management"],
+  ["FIN461", "Financial Derivatives"],
+  ["FIN480", "International Financial Management"],
+  ["ACN201", "Principles of Accounting"],
+  ["ACN202", "Management of Accounting"],
+  ["MIS401", "Database Management"],
+  ["MIS405", "MIS and System Analysis"],
+  ["MIS430", "Data Communication and Networking"],
+  ["MIS441", "Accounting Information Systems"],
+  ["MIS442", "Management Information System"],
+  ["MIS465", "E-commerce and Web Applications"],
+  ["CIS101", "Fundamentals of Computer System"],
+  ["BUS201", "Introduction to Business"],
+  ["BUS360", "Introduction to Business Law"],
+  ["BUS485", "Business Research Methods"],
+  ["MGT201", "Principles of Management"],
+  ["MGT330", "Introduction to Product and Operation Management"],
+  ["MGT490", "Strategic Management"],
+  ["HRM301", "Introduction to Human Resource Management"],
+  ["INB301", "International Business"],
+  ["MKT201", "Principles of Marketing"],
+  ["ECN201", "Principles of Microeconomics"],
+  ["ECN202", "Principles of Macroeconomics"],
+  ["MAT101", "Intermediate University Mathematics II"],
+  ["MAT211", "Probability and Statistics"],
+  ["BUS202", "Business Mathematics", "Mathematics and statistics"],
+  ["ENG102", "English Reading Skills"],
+  ["ENG105", "Business English"],
+  ["CMN201", "Introduction to Communication"],
+  ["FRN101", "Elementary French I"],
+  ["NCH101", "National Culture and Heritage I"],
+  ["ENV101", "Introduction to Environmental Science"],
+  ["BIO100", "Discoveries in Biology"],
+  ["LFE201", "Live-in-Field Experience"]
+];
+
+/* Subject names for course-code prefixes, in the order they appear on the page. */
+const SUBJECTS = [
+  ["Finance", ["FIN", "BNK"]],
+  ["Accounting", ["ACN", "ACC", "ACT"]],
+  ["MIS and technology", ["MIS", "CIS", "CSE", "CSC"]],
+  ["Business, management and marketing", ["BUS", "MGT", "HRM", "INB", "MKT", "SCM"]],
+  ["Economics", ["ECN", "ECO"]],
+  ["Mathematics and statistics", ["MAT", "STA", "BST", "QTM"]],
+  ["Communication and languages", ["ENG", "CMN", "COM", "FRN", "BAN"]],
+  ["General education", ["NCH", "ENV", "BIO", "LFE", "PHY", "CHE", "SOC", "HIS", "PSY"]]
+];
+
+/* Subjects used by the filter buttons in "All report works". */
+const AREAS = {
+  finance: "Finance, accounting and economics",
+  business: "Business and strategy",
+  mis: "MIS and technology",
+  other: "Law and field study"
 };
 
-const SKILLS = [
-  ["Finance", "Financial statement and bank analysis, regression analysis, industry and competitive analysis"],
-  ["Tools", "Microsoft Excel, Cisco Packet Tracer, HTML, CSS and JavaScript, GitHub"],
-  ["Design", "Graphic and apparel design"]
+/* One entry per course report. The course name comes from COURSES above.
+   featured: give any number (1, 2, 3...) to show it under Report works. Reports are sorted by course number, 400s first
+   pdf: path to the file in this repo, e.g. "papers/eastern-bank.pdf" */
+const REPORTS = [
+  {
+    course: "BUS485", area: "finance", featured: 1,
+    title: "What drives debt in Bangladesh's listed ceramic companies",
+    summary: "A regression study of capital structure, with total debt as the dependent variable and six explanatory variables taken from a published base paper. It uses yearly data for 2021 to 2025 from five ceramic companies listed on the Dhaka Stock Exchange: Shinepukur, Fu-Wang, Monno, RAK Ceramics and Standard Ceramic.",
+    pdf: ""
+  },
+  {
+    course: "FIN401", area: "finance", featured: 2,
+    title: "Comprehensive analysis of Eastern Bank PLC",
+    summary: "An evaluation of Eastern Bank PLC from its 2021 to 2024 annual reports: governance, financial performance and ratio analysis, capital adequacy under Basel III, compliance with the Banking Companies Act 1991 and CSR. It ends with a business plan for a proposed product, EBL AgriXpress.",
+    pdf: ""
+  },
+  {
+    course: "FIN201", area: "finance", featured: 4,
+    title: "Financial performance of four listed companies, 2019 to 2023",
+    summary: "Thirteen ratios covering profitability, efficiency, liquidity and leverage for Eastern Lubricants Blenders, Khulna Power Company, Dhaka Electric Supply Company and Baraka Power, with recommendations on investment, creditworthiness and lending risk.",
+    pdf: ""
+  },
+  {
+    course: "FIN402", area: "finance", featured: 5,
+    title: "Islami Bank Bangladesh PLC: a financial review",
+    summary: "A review of Islami Bank Bangladesh PLC built on a dataset compiled in Excel from the bank's published figures, covering issues such as provisioning shortfall and borrower concentration.",
+    pdf: ""
+  },
+  {
+    course: "MIS401", area: "mis", featured: 6,
+    title: "Database business case, SQL implementation and management report",
+    summary: "A database for a delivery company with five entities (customers, merchants, riders, orders and payments) and eight SQL queries on rider performance, customer loyalty, high-value cash-on-delivery orders and delivery trends, turned into recommendations on hub expansion, delivery, loyalty and payouts.",
+    pdf: ""
+  },
+  {
+    course: "FIN480", area: "finance", featured: 3,
+    title: "A local firm going global: Walton's expansion into Panama",
+    summary: "An assessment of Walton taking its business to Panama: political and economic risk, foreign exchange risk and currency volatility, and the cash flow and financing strategies the expansion would need.",
+    pdf: ""
+  },
+  {
+    course: "INB301", area: "business", featured: 7,
+    title: "Taking Mojo to Nepal: internationalising a Bangladeshi product",
+    summary: "A strategic plan to take Mojo, Akij Food and Beverage's flagship soft drink, into Nepal's soft drink market, covering market selection, entry mode and localisation in light of current economic and geopolitical factors.",
+    pdf: ""
+  },
+  {
+    course: "ACN202", area: "finance",
+    title: "CVP analysis and budgeting for HydroPure",
+    summary: "Cost-volume-profit analysis and quarterly budgets for 2025 and the first half of 2026 for a seasonal energy drink, planned around a USD 250,000 profit target.",
+    pdf: ""
+  },
+  {
+    course: "FIN460", area: "finance",
+    title: "Virtual stock trading",
+    summary: "An individual report on a virtual trading exercise: building a share portfolio from BDT 100,000 of virtual capital, tracking its value over the trading period and reflecting on what it showed about how the stock market works.",
+    pdf: ""
+  },
+  {
+    course: "ECN202", area: "finance",
+    title: "Trends in Bangladesh's macroeconomy",
+    summary: "An individual analysis plotting time-series trends in Bangladesh's real GDP, consumer price inflation, remittance inflows as a share of GDP and purchasing power parity.",
+    pdf: ""
+  },
+  {
+    course: "HRM301", area: "business",
+    title: "Digital transformation in HRM",
+    summary: "How technology such as HRIS, AI, data analytics and online communication platforms is moving HR from administration to strategy, with insights from interviews with professionals across industries in Bangladesh.",
+    pdf: ""
+  },
+  {
+    course: "MIS465", area: "mis",
+    title: "E-business structure comparison: Amazon and Walmart",
+    summary: "A side-by-side comparison of Amazon and Walmart: mission and vision, value proposition, services, online and offline advertising, and their e-business and revenue models.",
+    pdf: ""
+  },
+  {
+    course: "FIN405", area: "finance",
+    title: "An overview of the mutual fund industry of Bangladesh",
+    summary: "A term paper describing how Bangladesh's mutual fund industry is organised and how it developed.",
+    pdf: ""
+  },
+  {
+    course: "MGT490", area: "business",
+    title: "Bangladesh's smartphone industry through Porter's Five Forces",
+    summary: "An industry competitiveness analysis rating the smartphone market in Bangladesh on each of Porter's five forces.",
+    pdf: ""
+  },
+  {
+    course: "MIS430", area: "mis",
+    title: "Designing a small office network",
+    summary: "A network built and tested in Cisco Packet Tracer, with an analysis of Windows networking commands.",
+    pdf: ""
+  },
+  {
+    course: "LFE201", area: "other",
+    title: "A field study of Tuniabari Village, Madhupur, Tangail",
+    summary: "A 12-day field programme at the BRAC Learning Centre in Madhupur: mapping and a transect walk, a household survey of six families, a market study at Madhupur Bazar and case interviews. The report covers the village's resources, households' social and economic condition, health and environment, the local market, and the link between household status, girls' education and women's empowerment.",
+    pdf: ""
+  },
+  {
+    course: "MGT201", area: "business",
+    title: "Bashundhara Group: a management analysis",
+    summary: "A company overview with mission, vision and values, an analysis of customers, suppliers and competitors, a PESTLE analysis of the wider environment and a SWOT analysis.",
+    pdf: ""
+  },
+  {
+    course: "BUS360", area: "other",
+    title: "Termination and dismissal procedures under the Bangladesh Labour Act 2006",
+    summary: "How Bangladesh's labour law governs ending employment, from termination to dismissal.",
+    pdf: ""
+  },
+  {
+    course: "BUS201", area: "business",
+    title: "HydroPure: a business plan",
+    summary: "A business plan for HydroPure, a water brand built around the Sustainable Development Goals: company background, management team and organogram, product and customer value proposition, and a marketing plan.",
+    pdf: ""
+  }
 ];
+
+/* Websites you've built. Add one block per site:
+   { name: "", year: "", image: "assets/screenshot.jpg", alt: "", summary: "", stack: "", live: "", code: "" } */
+const WEBSITES = [];
 
 /* =====================================================================
    PAGE BUILDING. You shouldn't need to edit below this line.
    ===================================================================== */
 document.documentElement.classList.add("js");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const TERM = {Spring:1, Summer:2, Autumn:3, Fall:3};
-const semKey = s => { const [t, y] = String(s).split(" "); return (+y || 0) * 10 + (TERM[t] || 0); };
 const $ = id => document.getElementById(id);
+const tel = p => "tel:" + String(p).replace(/[^+\d]/g, "");
+const bare = u => String(u).replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+const COURSE_NAME = Object.fromEntries(COURSES.map(([c, n]) => [c, n]));
+/* reports are listed by course number, highest first (400s down to 100s) */
+const courseNum = c => parseInt(String(c).replace(/\D/g, ""), 10) || 0;
+const byCourseDesc = (a, b) => courseNum(b.course) - courseNum(a.course) || String(a.course).localeCompare(String(b.course));
 
-function contactLinks(primaryEmail) {
-  const out = [];
-  if (PROFILE.email) out.push(`<a class="btn" href="mailto:${esc(PROFILE.email)}">${primaryEmail ? "Email me" : esc(PROFILE.email)}</a>`);
-  if (PROFILE.cv) out.push(`<a class="plain" href="${esc(PROFILE.cv)}" download>Download my CV (PDF)</a>`);
-  if (PROFILE.linkedin) out.push(`<a class="plain" href="${esc(PROFILE.linkedin)}" rel="noopener">LinkedIn</a>`);
-  if (PROFILE.github) out.push(`<a class="plain" href="${esc(PROFILE.github)}" rel="noopener">GitHub</a>`);
-  return out.join("");
+/* contact */
+{
+  const a = [];
+  if (PROFILE.email) a.push(`<a class="btn" href="mailto:${esc(PROFILE.email)}">Email me</a>`);
+  if (PROFILE.linkedin) a.push(`<a class="plain" href="${esc(PROFILE.linkedin)}" rel="noopener">LinkedIn</a>`);
+  if (PROFILE.phone) a.push(`<a class="plain" href="${esc(tel(PROFILE.phone))}">${esc(PROFILE.phone)}</a>`);
+  if (PROFILE.cv) a.push(`<a class="plain" href="${esc(PROFILE.cv)}" download>Download my CV (PDF)</a>`);
+  $("hero-actions").innerHTML = a.join("");
+  const rows = [];
+  if (PROFILE.email) rows.push(["Email", `<a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a>`]);
+  if (PROFILE.phone) rows.push(["Phone", `<a href="${esc(tel(PROFILE.phone))}">${esc(PROFILE.phone)}</a>`]);
+  if (PROFILE.linkedin) rows.push(["LinkedIn", `<a href="${esc(PROFILE.linkedin)}" rel="noopener">${esc(bare(PROFILE.linkedin))}</a>`]);
+  if (PROFILE.github) rows.push(["GitHub", `<a href="${esc(PROFILE.github)}" rel="noopener">${esc(bare(PROFILE.github))}</a>`]);
+  if (PROFILE.cv) rows.push(["CV", `<a href="${esc(PROFILE.cv)}" download>Download (PDF)</a>`]);
+  $("reach").innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
 }
-$("hero-actions").innerHTML = (PROFILE.email ? "" : `<a class="btn" href="#work">See my work</a>`) + contactLinks(true);
-$("contact-actions").innerHTML = contactLinks(false);
 
-/* featured */
-const featured = PAPERS.filter(p => p.featured).sort((a, b) => a.featured - b.featured);
-$("featured").innerHTML = featured.map(p => `
-  <article class="feature">
-    <div class="meta">${p.course ? `<b>${esc(p.course)}</b>` : ""}${esc(p.semester)}<br>${esc(p.type)}</div>
+/* figures */
+{
+  const now = new Date(), officeMonths = (now.getFullYear() - 2025) * 12 + now.getMonth() - 3;
+  const fill = n => n === "{office-months}" ? officeMonths : n === "{reports}" ? REPORTS.length : n;
+  $("figures").innerHTML = FIGURES.map(([n, small, label]) =>
+    `<li><b>${esc(fill(n))}${small ? `<small>${esc(small)}</small>` : ""}</b><span>${esc(label)}</span></li>`).join("");
+}
+
+/* experience */
+$("jobs").innerHTML = JOBS.map(j => `
+  <article class="job">
+    <div class="when">${esc(j.when)}</div>
     <div>
-      <h3>${esc(p.title)}</h3>
-      <p>${esc(p.summary)}</p>
-      ${p.mine ? `<p class="part">My part: ${esc(p.mine)}</p>` : ""}
-      ${p.pdf ? `<p class="links"><a href="${esc(p.pdf)}">Read the paper (PDF)</a></p>` : ""}
+      <h3>${esc(j.role)}</h3>
+      <p class="org">${esc(j.org)}</p>
+      ${j.points?.length ? `<ul>${j.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+      ${j.steps ? `<ul class="steps" aria-label="Roles held">${j.steps.map(([r, w]) => `<li><span>${esc(r)}</span><span>${esc(w)}</span></li>`).join("")}</ul>` : ""}
     </div>
   </article>`).join("");
+const mini = list => list.map(x => `<article><h4>${esc(x.name)}</h4><p class="meta">${esc(x.meta)}</p><p>${esc(x.text)}</p></article>`).join("");
+$("competitions").innerHTML = mini(COMPETITIONS);
+$("volunteering").innerHTML = mini(VOLUNTEERING);
 
-/* archive */
-const sorted = [...PAPERS].sort((a, b) => semKey(b.semester) - semKey(a.semester));
+/* education */
+$("ladder").innerHTML = EDUCATION.map(e => `<li style="--h:${e.h}"><div class="bar${e.expected ? " expected" : ""}">${esc(e.year)}</div></li>`).join("");
+$("ladder-info").innerHTML = EDUCATION.map(e => `<div><h3>${esc(e.title)}</h3><p>${esc(e.school)}</p><p class="gpa">${esc(e.score)}</p></div>`).join("");
+$("honours").innerHTML = HONOURS.map(([h, s]) => `<li><b>${esc(h)}</b><span>${esc(s)}</span></li>`).join("");
+$("certs").innerHTML = mini(CERTS);
+
+/* skills */
+$("skillgrid").innerHTML = SKILLS.map(s => `<div><h3 style="--c:${esc(s.c)}">${esc(s.group)}</h3><ul class="chips">${s.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
+
+/* courses */
+if (COURSES.length) {
+  const groups = new Map(SUBJECTS.map(([name]) => [name, []]));
+  groups.set("Other courses", []);
+  COURSES.forEach(([code, name, group]) => {
+    const prefix = String(code).replace(/[^A-Za-z]/g, "").toUpperCase();
+    const hit = SUBJECTS.find(([, pre]) => pre.includes(prefix));
+    const key = group && groups.has(group) ? group : hit ? hit[0] : "Other courses";
+    groups.get(key).push([code, name]);
+  });
+  $("courses").hidden = false;
+  $("courses-intro").textContent = `${COURSES.length} courses across my BBA, grouped by subject.`;
+  $("terms").innerHTML = [...groups].filter(([, list]) => list.length).map(([subject, list]) => `
+    <div class="term"><h3>${esc(subject)}</h3>
+      <ul>${list.sort((a, b) => a[0].localeCompare(b[0], undefined, {numeric: true})).map(([code, name]) => `<li><b>${esc(code)}</b> ${esc(name)}</li>`).join("")}</ul>
+    </div>`).join("");
+} else {
+  document.querySelector('a[href="#courses"]').remove();
+}
+
+/* report works: featured */
+const featured = REPORTS.filter(r => r.featured).sort(byCourseDesc);
+$("featured").innerHTML = featured.map((r, i) => `
+  <article class="report${i === 0 ? " lead" : ""}">
+    <p class="course"><b>${esc(r.course)}</b>${esc(COURSE_NAME[r.course] || "")}</p>
+    <h3>${esc(r.title)}</h3>
+    <p>${esc(r.summary)}</p>
+    ${r.pdf ? `<p class="links"><a href="${esc(r.pdf)}">Read the report (PDF)</a></p>` : ""}
+  </article>`).join("");
+
+/* report works: all */
 let area = "all", query = "";
 function drawFilters() {
-  const keys = ["all", ...Object.keys(AREAS).filter(k => PAPERS.some(p => p.area === k))];
+  const keys = ["all", ...Object.keys(AREAS).filter(k => REPORTS.some(r => r.area === k))];
   $("filters").innerHTML = keys.map(k => {
-    const n = k === "all" ? PAPERS.length : PAPERS.filter(p => p.area === k).length;
+    const n = k === "all" ? REPORTS.length : REPORTS.filter(r => r.area === k).length;
     return `<button type="button" data-area="${k}" aria-pressed="${k === area}">${k === "all" ? "All" : esc(AREAS[k])}<span>${n}</span></button>`;
   }).join("");
 }
 function drawRows() {
   const q = query.trim().toLowerCase();
-  const list = sorted.filter(p => (area === "all" || p.area === area) &&
-    (!q || [p.title, p.course, p.semester, p.type, p.summary].join(" ").toLowerCase().includes(q)));
-  $("count").textContent = `Showing ${list.length} of ${PAPERS.length}`;
-  $("rows").innerHTML = list.length ? list.map(p => `
+  const list = [...REPORTS].sort(byCourseDesc).filter(r => (area === "all" || r.area === area) &&
+    (!q || [r.title, r.course, COURSE_NAME[r.course], r.summary].join(" ").toLowerCase().includes(q)));
+  $("count").textContent = `Showing ${list.length} of ${REPORTS.length}`;
+  $("rows").innerHTML = list.length ? list.map(r => `
     <details class="row">
       <summary>
-        <span class="sem">${esc(p.semester)}</span>
-        <span class="crs">${esc(p.course)}</span>
-        <span class="t">${esc(p.title)}</span>
-        <span class="typ">${esc(p.type)}</span>
+        <span class="crs" data-name="${esc(COURSE_NAME[r.course] || "")}">${esc(r.course)}</span>
+        <span class="cname">${esc(COURSE_NAME[r.course] || "")}</span>
+        <span class="t">${esc(r.title)}</span>
       </summary>
       <div class="body">
-        <p>${esc(p.summary)}</p>
-        <p class="part">${esc(p.group)}${p.mine ? `. My part: ${esc(p.mine)}` : "."}</p>
-        ${p.pdf ? `<p class="links"><a href="${esc(p.pdf)}">Read the paper (PDF)</a></p>` : ""}
+        <p>${esc(r.summary)}</p>
+        ${r.pdf ? `<p class="links"><a href="${esc(r.pdf)}">Read the report (PDF)</a></p>` : ""}
       </div>
-    </details>`).join("") : `<p class="empty">Nothing matches that search. Try a course code such as FIN405.</p>`;
+    </details>`).join("") : `<p class="empty">Nothing matches that search. Try a course code such as FIN401.</p>`;
 }
 $("filters").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -492,81 +795,42 @@ $("filters").addEventListener("click", e => {
 $("search").addEventListener("input", e => { query = e.target.value; drawRows(); });
 drawFilters(); drawRows();
 
-/* courses */
-if (COURSES.length) {
-  const groups = new Map(SUBJECTS.map(([name]) => [name, []]));
-  groups.set("Other courses", []);
-  COURSES.forEach(([code, name]) => {
-    const prefix = String(code).replace(/[^A-Za-z]/g, "").toUpperCase();
-    const hit = SUBJECTS.find(([, pre]) => pre.includes(prefix));
-    groups.get(hit ? hit[0] : "Other courses").push([code, name]);
-  });
-  $("courses").hidden = false;
-  $("terms").innerHTML = [...groups].filter(([, list]) => list.length).map(([subject, list]) => `
-    <div class="term"><h3>${esc(subject)}</h3>
-      <ul>${list.sort((a, b) => a[0].localeCompare(b[0], undefined, {numeric: true})).map(([code, name]) => `<li><b>${esc(code)}</b> ${esc(name)}</li>`).join("")}</ul>
-    </div>`).join("");
-}
-
 /* websites */
+if (WEBSITES.length) $("websites").hidden = false; else $("nav-websites").remove();
 $("sites").innerHTML = WEBSITES.map(s => `
   <article class="site">
     <figure><img src="${esc(s.image)}" alt="${esc(s.alt)}" width="1280" height="800"></figure>
     <div>
       <h3>${esc(s.name)}</h3>
       <p>${esc(s.summary)}</p>
-      <p class="part">${esc(s.stack)}</p>
       <p class="links"><a href="${esc(s.live)}" rel="noopener">Visit the site</a> <a href="${esc(s.code)}" rel="noopener">View the code</a></p>
     </div>
   </article>`).join("");
 
-/* experience */
-$("jobs").innerHTML = JOBS.map(j => `
-  <article class="job">
-    <div class="when">${esc(j.when)}</div>
-    <div>
-      <h3>${esc(j.role)}</h3>
-      <p class="org">${esc(j.org)}</p>
-      ${j.note ? `<p>${esc(j.note)}</p>` : ""}
-      ${j.steps ? `<ul class="steps" aria-label="Roles held">${j.steps.map(([r, w]) => `<li><span>${esc(r)}</span><span>${esc(w)}</span></li>`).join("")}</ul>` : ""}
-    </div>
-  </article>`).join("");
-$("also").innerHTML = ALSO.length ? `<h3>Also</h3><ul>${ALSO.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : "";
+/* decorative charts (no real data) */
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
-/* education and skills */
-$("edu").innerHTML = `<h3>${esc(EDUCATION.degree)}</h3><p class="org">${esc(EDUCATION.school)}</p><p>${esc(EDUCATION.detail)}</p>`;
-$("skills").innerHTML = SKILLS.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
-
-/* guilloche rosette, the engraved pattern printed on banknotes */
-(function rosette() {
-  const svg = $("rosette"), NS = "http://www.w3.org/2000/svg", C = 250, N = 900, TAU = Math.PI * 2;
-  const paths = [];
-  const ring = (fn, cls) => {
-    let d = "";
-    for (let i = 0; i <= N; i++) {
-      const t = i / N * TAU, r = fn(t);
-      d += (i ? "L" : "M") + (C + r * Math.cos(t)).toFixed(2) + " " + (C + r * Math.sin(t)).toFixed(2);
-    }
-    paths.push([d + "Z", cls]);
-  };
-  // outer woven band
-  for (let k = 0; k < 12; k++) ring(t => 212 + 20 * Math.sin(36 * t + k * TAU / 24) * (0.75 + 0.25 * Math.cos(6 * t)), "");
-  // middle band, finer and counter-phased
-  for (let k = 0; k < 10; k++) ring(t => 150 + 15 * Math.sin(24 * t - k * TAU / 20) + 6 * Math.sin(8 * t), "fine");
-  // inner rosette
-  for (let k = 0; k < 8; k++) ring(t => 78 + 30 * Math.sin(12 * t + k * TAU / 16) * Math.cos(t * 2 + k * 0.2) ** 2, "fine");
-  // framing circles
-  [242, 186, 118, 40].forEach(r => ring(() => r, "fine"));
-
-  svg.innerHTML = paths.map(([d, cls]) => `<path d="${d}"${cls ? ` class="${cls}"` : ""}/>`).join("");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce) return;
-  [...svg.querySelectorAll("path")].forEach((p, i) => {
-    p.style.setProperty("--len", Math.ceil(p.getTotalLength()));
-    p.style.setProperty("--delay", (i * 0.03).toFixed(3) + "s");
-  });
+(function heroChart() {
+  const svg = $("chart"), W = 1200, H = 600, N = 40, rnd = rng(20270101);
+  const step = W / N, body = step * 0.56, out = [];
+  for (let y = 75; y < H; y += 75) out.push(`<line class="grid" x1="0" y1="${y}" x2="${W}" y2="${y}"/>`);
+  let price = 500; const closes = [];
+  for (let i = 0; i < N; i++) {
+    const open = price;
+    const close = Math.max(80, Math.min(540, open - 7 + (rnd() - 0.5) * 46));
+    const hi = Math.min(open, close) - rnd() * 20 - 4, lo = Math.max(open, close) + rnd() * 20 + 4;
+    const x = i * step + step / 2, up = close < open, top = Math.min(open, close), h = Math.max(2.5, Math.abs(close - open));
+    out.push(`<g class="candle ${up ? "up" : "down"}" style="--d:${(i * 0.025).toFixed(3)}s"><line class="wick" x1="${x.toFixed(1)}" y1="${hi.toFixed(1)}" x2="${x.toFixed(1)}" y2="${lo.toFixed(1)}"/><rect x="${(x - body / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${body.toFixed(1)}" height="${h.toFixed(1)}" rx="1"/></g>`);
+    closes.push([x, close]); price = close;
+  }
+  const P = 6, ma = closes.map((c, i) => { const s = closes.slice(Math.max(0, i - P + 1), i + 1); return [c[0], s.reduce((t, v) => t + v[1], 0) / s.length]; });
+  out.push(`<path class="ma" d="${ma.map(([x, y], i) => (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1)).join("")}"/>`);
+  svg.innerHTML = out.join("");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const path = svg.querySelector(".ma"); path.style.setProperty("--len", Math.ceil(path.getTotalLength()));
   requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.add("drawn")));
 })();
+
 </script>
 </body>
 </html>
