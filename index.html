@@ -137,7 +137,7 @@ ul{margin:0}
 .honours{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
 .honours li{display:flex;gap:.7rem;align-items:baseline;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:.65rem .9rem;font-family:var(--sans);font-size:.95rem}
 .honours li b{font-weight:600}
-.honours li span{color:var(--muted);margin-left:auto;white-space:nowrap}
+.honours li span{color:var(--muted);margin-left:auto;text-align:right}
 
 /* skills */
 .skillgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 2.5rem}
@@ -274,7 +274,7 @@ ul{margin:0}
       <div>
         <h1 id="name"><span>Syed Tanzim</span> <span>Akhter</span></h1>
         <p class="role">BBA, Finance and Management Information Systems</p>
-        <p class="lede">Final-year student at Independent University, Bangladesh, turning financial data into decision-ready analysis. My coursework finishes in December 2026, and I'm looking for a finance internship from January 2027.</p>
+        <p class="lede">BBA student at Independent University, Bangladesh, turning financial data into decision-ready analysis. I finished my coursework in December 2026, and I'm looking for a finance internship from January 2027.</p>
         <div class="actions" id="hero-actions"></div>
       </div>
       <div class="photo-wrap">
@@ -383,7 +383,7 @@ const FIGURES = [
   ["3.79", "/ 4.00", "CGPA at IUB"],
   ["7×", "", "Dean's and Vice Chancellor's honour lists"],
   ["2", "", "executive roles: DBM and Finance at IHRS, Event Management at Hult Prize at IUB"],
-  ["{office-months}", "months", "working in a university office alongside full-time study"]
+  ["20", "months", "worked in a university office alongside full-time study"]
 ];
 
 const JOBS = [
@@ -447,7 +447,7 @@ const VOLUNTEERING = [
   { name: "27th Convocation, IUB", meta: "School-Wise team",
     text: "Guided graduating students and coordinated logistics for the School of Pharmacy and Public Health during the ceremony." },
   { name: "IUB E-Sports Club", meta: "Volunteer",
-    text: "Helped organise club activities and coordinate university events."" }
+    text: "Helped organise club activities and coordinate university events." }
 ];
 
 /* Education, oldest first. h sets the bar height; expected: true hatches the bar. */
@@ -735,7 +735,7 @@ $("volunteering").innerHTML = mini(VOLUNTEERING);
 /* education */
 $("ladder").innerHTML = EDUCATION.map(e => `<li style="--h:${e.h}"><div class="bar${e.expected ? " expected" : ""}">${esc(e.year)}</div></li>`).join("");
 $("ladder-info").innerHTML = EDUCATION.map(e => `<div><h3>${esc(e.title)}</h3><p>${esc(e.school)}</p><p class="gpa">${esc(e.score)}</p></div>`).join("");
-$("honours").innerHTML = HONOURS.map(([h, s]) => `<li><b>${esc(h)}</b><span>${esc(s)}</span></li>`).join("");
+$("honours").innerHTML = HONOURS.map(([h, ...s]) => `<li><b>${esc(h)}</b><span>${esc(s.join(", "))}</span></li>`).join("");
 $("certs").innerHTML = mini(CERTS);
 
 /* skills */
